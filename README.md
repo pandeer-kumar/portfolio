@@ -10,7 +10,8 @@ Source for the public portfolio at **https://portfolio.abhishek-kumar.org**, ser
 | `site/assets/styles.css` | Styles (light/dark themes, scroll scenes) |
 | `site/assets/main.js` | Scroll-driven scenes and theme toggle |
 | `Dockerfile`, `nginx.conf`, `security-headers.conf` | Image: non-root nginx on port 8080, read-only friendly, `/healthz` endpoint |
-| `deploy/docker-compose.yml` | Home lab stack: portfolio + Cloudflare Tunnel + Watchtower |
+| `deploy/portfolio.sh` | Runs or updates the container on the home lab (public or behind Authelia) |
+| `deploy/docker-compose.yml` | Compose version of the same settings |
 | `.github/workflows/docker.yml` | Builds a multi-arch image and pushes it to `ghcr.io/pandeer-kumar/portfolio` on `main` |
 
 ## Run locally
@@ -25,17 +26,22 @@ Or without Docker: `python3 -m http.server -d site 8080`.
 
 ## Deploy to the home lab
 
-1. Push to `main`. GitHub Actions publishes `ghcr.io/pandeer-kumar/portfolio:latest`.
-2. Make the GHCR package public once (GitHub > Packages > portfolio > Package settings > Change visibility), or run `docker login ghcr.io` on the host.
-3. In Cloudflare Zero Trust, create a tunnel and add the public hostname `portfolio.abhishek-kumar.org` → `http://portfolio:8080`. Copy the tunnel token.
-4. On the lab host:
+The lab already routes `*.abhishek-kumar.org` through the Cloudflare tunnel to Traefik on `localhost:8000`, so no DNS or tunnel change is needed. Traefik labels decide access:
 
-   ```bash
-   git clone https://github.com/pandeer-kumar/portfolio && cd portfolio/deploy
-   cp .env.example .env   # paste CLOUDFLARE_TUNNEL_TOKEN
-   docker compose up -d
-   ```
+| Mode | Labels | Network |
+| --- | --- | --- |
+| `public` (default) | no `middlewares` label | `public` |
+| `auth` | `traefik.http.routers.portfolio.middlewares=authelia@docker` | `proxy` |
 
-Watchtower checks GHCR every 5 minutes and restarts the container on a new image, so later deploys are just a push to `main`.
+On the laptop:
 
-Check health on the host: `curl http://127.0.0.1:8080/healthz`.
+```bash
+git clone https://github.com/pandeer-kumar/portfolio ~/src/portfolio
+mkdir -p ~/services && cp ~/src/portfolio/deploy/portfolio.sh ~/services/portfolio.sh
+~/services/portfolio.sh            # public
+# ~/services/portfolio.sh auth     # behind the Authelia login
+```
+
+If the `public` network is missing, create it once: `docker network create public && docker network connect public traefik`.
+
+Each push to `main` publishes a new image to GHCR; re-run `~/services/portfolio.sh` to roll it out. Check locally with `curl -H 'Host: portfolio.abhishek-kumar.org' localhost:8000/healthz`.

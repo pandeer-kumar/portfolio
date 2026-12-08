@@ -1,42 +1,24 @@
-# Home lab stack: portfolio container + Cloudflare Tunnel for public access.
-# Usage on the lab host:  cd deploy && cp .env.example .env && docker compose up -d
+# Compose alternative to portfolio.sh, same settings.
+# Requires the lab's "public" network with Traefik attached:
+#   docker network create public && docker network connect public traefik
+# Run/update:  docker compose pull && docker compose up -d
 services:
   portfolio:
     image: ghcr.io/pandeer-kumar/portfolio:latest
     container_name: portfolio
     restart: unless-stopped
     read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
+    tmpfs: [/tmp]
     cap_drop: [ALL]
-    networks: [web]
-    # Exposed on localhost only, for checks from the host. The tunnel reaches it over the "web" network.
-    ports:
-      - "127.0.0.1:8080:8080"
-
-  cloudflared:
-    image: cloudflare/cloudflared:latest
-    container_name: cloudflared
-    restart: unless-stopped
-    command: tunnel --no-autoupdate run
-    environment:
-      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
-    depends_on:
-      portfolio:
-        condition: service_healthy
-    networks: [web]
-
-  # Pulls new :latest images from GHCR and restarts the container automatically.
-  watchtower:
-    image: containrrr/watchtower:latest
-    container_name: watchtower
-    restart: unless-stopped
-    command: --cleanup --interval 300 portfolio
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+    security_opt: ["no-new-privileges:true"]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=public
+      - traefik.http.routers.portfolio.rule=Host(`portfolio.abhishek-kumar.org`)
+      - traefik.http.routers.portfolio.entrypoints=web
+      - traefik.http.services.portfolio.loadbalancer.server.port=8080
+    networks: [public]
 
 networks:
-  web:
-    name: web
+  public:
+    external: true
