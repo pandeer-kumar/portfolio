@@ -2,10 +2,13 @@
 // renders one markdown file (the series overview when c is absent) and its Mermaid diagrams.
 (() => {
   'use strict';
-  const MANIFEST = '/blog/manifest.json';
+  // Site root, derived from this script's URL (<root>/assets/blog.js), so the pages work
+  // at the domain root (the container) and under a subpath (GitHub Pages: /portfolio/).
+  const ROOT = new URL('..', document.currentScript.src).pathname;
+  const MANIFEST = `${ROOT}blog/manifest.json`;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-  const href = (s, c) => `/blog/read.html?s=${encodeURIComponent(s)}${c ? `&c=${encodeURIComponent(c)}` : ''}`;
+  const href = (s, c) => `${ROOT}blog/read.html?s=${encodeURIComponent(s)}${c ? `&c=${encodeURIComponent(c)}` : ''}`;
   const fmtDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
 
   async function manifest() {
@@ -56,7 +59,7 @@
     });
     await new Promise((ok, fail) => {
       const s = document.createElement('script');
-      s.src = '/assets/vendor/mermaid.min.js';
+      s.src = `${ROOT}assets/vendor/mermaid.min.js`;
       s.onload = ok; s.onerror = () => fail(new Error('mermaid failed to load'));
       document.head.appendChild(s);
     });
@@ -81,7 +84,7 @@
       const s = series.find((x) => x.dir === dir);
       const ch = s && (file ? s.chapterList.find((c) => c.file === file) : {file: 'index', title: s.title});
       if (!ch) throw new Error('not found');
-      const r = await fetch(`/blog/${s.dir}/${ch.file}.md`, {cache: 'no-cache'});
+      const r = await fetch(`${ROOT}blog/${s.dir}/${ch.file}.md`, {cache: 'no-cache'});
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const md = (await r.text()).replace(/^---\n[\s\S]*?\n---\n/, '');
       const idx = s.chapterList.findIndex((c) => c.file === ch.file);
@@ -106,7 +109,7 @@
       if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
       await renderMermaid(art);
     } catch (e) {
-      art.innerHTML = `<p class="muted">Could not load this page (${esc(e.message)}). <a href="/blog/">Back to the list</a>.</p>`;
+      art.innerHTML = `<p class="muted">Could not load this page (${esc(e.message)}). <a href="${ROOT}blog/">Back to the list</a>.</p>`;
     }
   }
 

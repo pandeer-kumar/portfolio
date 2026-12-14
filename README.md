@@ -1,6 +1,11 @@
 # portfolio
 
-Source for the public portfolio at **https://portfolio.abhishek-kumar.org**, served from a container in the home lab.
+Source for the public portfolio, published in two places from the same `site/` folder:
+
+- **https://portfolio.abhishek-kumar.org**, served from a container in the home lab.
+- **https://pandeer-kumar.github.io/portfolio/**, deployed by `.github/workflows/pages.yml` (Settings → Pages → Source: GitHub Actions).
+
+All paths in `site/` are relative (the blog scripts derive the site root from their own URL), so the same files work at a domain root and under `/portfolio/`.
 
 ## Layout
 
