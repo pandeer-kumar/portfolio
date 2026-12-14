@@ -1,0 +1,49 @@
+{
+  "series": [
+    {
+      "dir": "2026-12-15-exactly-once-tool-calls",
+      "slug": "exactly-once-tool-calls",
+      "title": "Exactly-once tool calls in agent loops",
+      "hook": "Temporal and LangGraph will both run your refund tool twice by design; this is how to make the second run harmless.",
+      "domain": "Agents and harnesses",
+      "format": "deep-dive",
+      "tags": [
+        "agents",
+        "idempotency",
+        "temporal",
+        "langgraph",
+        "mcp"
+      ],
+      "chapters": 4,
+      "readTime": "55 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "chapterList": [
+        {
+          "file": "01-why-tool-calls-run-twice",
+          "title": "Why an agent's tool call runs twice",
+          "readTime": "15 min",
+          "words": 3360
+        },
+        {
+          "file": "02-idempotency-keys-mechanically",
+          "title": "Idempotency keys, mechanically",
+          "readTime": "13 min",
+          "words": 3090
+        },
+        {
+          "file": "03-deriving-keys-in-durable-runtimes",
+          "title": "Where the key comes from: Temporal and LangGraph",
+          "readTime": "13 min",
+          "words": 2941
+        },
+        {
+          "file": "04-when-keys-are-not-enough",
+          "title": "When keys are not enough: unknown outcomes, keyless APIs and MCP",
+          "readTime": "14 min",
+          "words": 3103
+        }
+      ]
+    }
+  ]
+}
