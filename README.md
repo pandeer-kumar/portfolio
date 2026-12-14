@@ -9,6 +9,11 @@ Source for the public portfolio at **https://portfolio.abhishek-kumar.org**, ser
 | `site/index.html` | Page markup |
 | `site/assets/styles.css` | Styles (light/dark themes, scroll scenes) |
 | `site/assets/main.js` | Scroll-driven scenes and theme toggle |
+| `site/blog/` | Writing: `index.html` lists series, `read.html` renders one markdown file with Mermaid diagrams |
+| `site/blog/<yyyy-mm-dd>-<slug>/` | One series: `index.md` (the tile) and `01-<slug>.md`, `02-<slug>.md`, ... |
+| `site/assets/vendor/` | Self-hosted marked and mermaid (CSP allows scripts from `'self'` only) |
+| `scripts/build-blog.py` | Validates series frontmatter, sections and diagrams, and writes `site/blog/manifest.json` |
+| `topics.md`, `wishlist.md` | Series already published, and requested topics for the weekly digest |
 | `Dockerfile`, `nginx.conf`, `security-headers.conf` | Image: non-root nginx on port 8080, read-only friendly, `/healthz` endpoint |
 | `deploy/portfolio.sh` | Runs or updates the container on the home lab (public or behind Authelia) |
 | `deploy/docker-compose.yml` | Compose version of the same settings |
@@ -23,6 +28,8 @@ docker run --rm -p 8080:8080 portfolio
 ```
 
 Or without Docker: `python3 -m http.server -d site 8080`.
+
+After adding or editing a blog series, run `python3 scripts/build-blog.py` and commit the regenerated `site/blog/manifest.json`. CI runs it with `--check` and fails if content is invalid or the manifest is stale.
 
 ## Deploy to the home lab
 

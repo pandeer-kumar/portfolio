@@ -16,6 +16,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Validate blog content and manifest
+        run: python3 scripts/build-blog.py --check
+
       - uses: docker/setup-buildx-action@v3
 
       - name: Log in to GHCR
