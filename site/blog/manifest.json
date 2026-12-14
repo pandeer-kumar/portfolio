@@ -44,6 +44,44 @@
           "words": 3103
         }
       ]
+    },
+    {
+      "dir": "2026-12-15-chunking-strategies-compared",
+      "slug": "chunking-strategies-compared",
+      "title": "Chunking for retrieval: what each strategy cuts, and what it costs",
+      "hook": "Two published evaluations found chunk size mattered more than chunk intelligence; here is the mechanism behind each strategy and the numbers.",
+      "domain": "Retrieval and knowledge",
+      "format": "landscape",
+      "tags": [
+        "rag",
+        "chunking",
+        "embeddings",
+        "retrieval"
+      ],
+      "chapters": 3,
+      "readTime": "35 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "chapterList": [
+        {
+          "file": "01-what-chunking-decides",
+          "title": "What chunking decides, and how to measure it",
+          "readTime": "11 min",
+          "words": 2528
+        },
+        {
+          "file": "02-recursive-and-semantic-chunkers",
+          "title": "Recursive and semantic chunkers, mechanically",
+          "readTime": "12 min",
+          "words": 2424
+        },
+        {
+          "file": "03-putting-context-back",
+          "title": "Putting context back: late chunking and contextual retrieval",
+          "readTime": "12 min",
+          "words": 2531
+        }
+      ]
     }
   ]
 }
