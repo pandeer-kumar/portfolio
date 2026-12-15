@@ -4,7 +4,6 @@ Requested topics for the weekly digest, one per line as `- <topic>`. The next ru
 Each item suggests a domain and format; the run may change the format if the research points elsewhere.
 Items are ordered so that consecutive weeks rotate across domains.
 
-- Sparse autoencoders for interpretability: what a feature is, how dictionary learning finds features, and the known limits (domain: Alignment and interpretability; format: paper)
 - How a production coding agent is built, from its published engineering material: loop, tools, context and evaluation (domain: Production case studies; format: case-study)
 - Hybrid search: BM25 plus dense retrieval, and how reciprocal rank fusion and score normalisation merge them (domain: Retrieval and knowledge; format: build)
 - PagedAttention and KV cache memory: fragmentation, block tables, prefix sharing and eviction (domain: Inference and serving; format: deep-dive)

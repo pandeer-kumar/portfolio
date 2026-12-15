@@ -87,6 +87,35 @@
       ]
     },
     {
+      "dir": "2026-12-15-sparse-autoencoders-interpretability",
+      "slug": "sparse-autoencoders-interpretability",
+      "title": "Sparse autoencoders for interpretability: how they pull features out of superposition, and what they still miss",
+      "hook": "Single neurons in a language model respond to unrelated things. Sparse autoencoders split activations into millions of features that mostly mean one thing each, enough to find a Golden Gate Bridge feature in Claude 3 Sonnet and steer with it. They also leave a lot unexplained.",
+      "domain": "Alignment and interpretability",
+      "format": "paper",
+      "tags": [
+        "interpretability",
+        "sparse-autoencoders",
+        "superposition",
+        "features",
+        "mechanistic-interpretability"
+      ],
+      "readTime": "18 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4020,
+      "sections": [
+        "Part 1: Why neurons are the wrong unit",
+        "Part 2: How a sparse autoencoder works",
+        "Part 3: The trade-off in a small experiment",
+        "Part 4: What large SAEs found",
+        "Part 5: Limits and open questions",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-self-consistency-best-of-n",
       "slug": "self-consistency-best-of-n",
       "title": "Self-consistency and best-of-n: how much each extra sample buys, and where the curve flattens",

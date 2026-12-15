@@ -15,3 +15,4 @@ One line per published series: `- <date> | <domain> | <format> | <title> | <slug
 - 2026-12-15 | Reasoning and test-time compute | deep-dive | Self-consistency and best-of-n: how much each extra sample buys, and where the curve flattens | self-consistency-best-of-n
 - 2026-12-15 | AI infrastructure | deep-dive | What limits LLM training throughput: data, tensor, pipeline and expert parallelism, and what each costs in communication | training-parallelism-limits
 - 2026-12-15 | Multimodal | deep-dive | How vision-language models turn an image into tokens: patches, projectors, resamplers and dynamic resolution | vision-language-image-tokens
+- 2026-12-15 | Alignment and interpretability | paper | Sparse autoencoders for interpretability: how they pull features out of superposition, and what they still miss | sparse-autoencoders-interpretability
