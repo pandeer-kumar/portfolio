@@ -9,3 +9,4 @@ One line per published series: `- <date> | <domain> | <format> | <title> | <slug
 - 2026-12-15 | Agents and harnesses | deep-dive | Multi-agent fan-out: why sub-agents duplicate work and overwrite each other | multi-agent-fan-out-conflicts
 - 2026-12-15 | Inference and serving | deep-dive | Speculative decoding: where the speedup comes from, and when it turns into a slowdown | speculative-decoding-explained
 - 2026-12-15 | Security and guardrails | deep-dive | Indirect prompt injection: how tool results and MCP servers hijack agents, and which defences hold | indirect-prompt-injection-agents
+- 2026-12-15 | Model architecture | deep-dive | Rotary position embeddings, and how PI, NTK scaling and YaRN stretch them | rope-context-extension

@@ -4,7 +4,6 @@ Requested topics for the weekly digest, one per line as `- <topic>`. The next ru
 Each item suggests a domain and format; the run may change the format if the research points elsewhere.
 Items are ordered so that consecutive weeks rotate across domains.
 
-- How rotary position embeddings work and how context-extension methods (position interpolation, NTK scaling, YaRN) stretch them (domain: Model architecture; format: deep-dive)
 - LLM-as-judge biases (position, verbosity, self-preference): how they are measured and how to correct for them (domain: Evaluation and benchmarks; format: deep-dive)
 - DPO from first principles: deriving it from the RLHF objective, and where it diverges from PPO in practice (domain: Training and post-training; format: paper)
 - Self-consistency and best-of-n: how much accuracy each extra sample buys, and where the curve flattens (domain: Reasoning and test-time compute; format: deep-dive)

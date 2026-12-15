@@ -29,6 +29,34 @@
       ]
     },
     {
+      "dir": "2026-12-15-rope-context-extension",
+      "slug": "rope-context-extension",
+      "title": "Rotary position embeddings, and how PI, NTK scaling and YaRN stretch them",
+      "hook": "A 4k-context model has 18 rotary channels that never completed a turn in training, and that is where long contexts break; each extension method is a different rule for slowing down which channels.",
+      "domain": "Model architecture",
+      "format": "deep-dive",
+      "tags": [
+        "rope",
+        "positional-encoding",
+        "long-context",
+        "yarn",
+        "attention"
+      ],
+      "readTime": "18 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4078,
+      "sections": [
+        "Part 1: How rotary position embeddings work",
+        "Part 2: Why a model breaks past its trained length",
+        "Part 3: PI, NTK-aware scaling and YaRN",
+        "Part 4: Choosing a method, and what extension does not fix",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-multi-agent-fan-out-conflicts",
       "slug": "multi-agent-fan-out-conflicts",
       "title": "Multi-agent fan-out: why sub-agents duplicate work and overwrite each other",
