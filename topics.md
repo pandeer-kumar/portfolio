@@ -13,3 +13,4 @@ One line per published series: `- <date> | <domain> | <format> | <title> | <slug
 - 2026-12-15 | Evaluation and benchmarks | deep-dive | LLM-as-judge biases: position, length and self-preference, and how to correct for them | llm-as-judge-biases
 - 2026-12-15 | Training and post-training | paper | DPO from first principles: deriving it from the RLHF objective, and where it parts ways with PPO | dpo-from-first-principles
 - 2026-12-15 | Reasoning and test-time compute | deep-dive | Self-consistency and best-of-n: how much each extra sample buys, and where the curve flattens | self-consistency-best-of-n
+- 2026-12-15 | AI infrastructure | deep-dive | What limits LLM training throughput: data, tensor, pipeline and expert parallelism, and what each costs in communication | training-parallelism-limits

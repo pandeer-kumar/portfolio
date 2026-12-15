@@ -1,6 +1,35 @@
 {
   "posts": [
     {
+      "dir": "2026-12-15-training-parallelism-limits",
+      "slug": "training-parallelism-limits",
+      "title": "What limits LLM training throughput: data, tensor, pipeline and expert parallelism, and what each costs in communication",
+      "hook": "Llama 3 405B ran at 38–43% of its GPUs' peak; the rest went to moving bytes and waiting. Each kind of parallelism trades memory for a specific communication pattern, and the network decides which ones fit where.",
+      "domain": "AI infrastructure",
+      "format": "deep-dive",
+      "tags": [
+        "distributed-training",
+        "parallelism",
+        "gpu",
+        "communication",
+        "mfu"
+      ],
+      "readTime": "17 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4036,
+      "sections": [
+        "Part 1: The budget, memory and arithmetic",
+        "Part 2: Data parallelism and sharding its memory",
+        "Part 3: Tensor and pipeline parallelism",
+        "Part 4: Expert parallelism and long sequences",
+        "Part 5: Putting them together",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-speculative-decoding-explained",
       "slug": "speculative-decoding-explained",
       "title": "Speculative decoding: where the speedup comes from, and when it turns into a slowdown",
