@@ -853,6 +853,36 @@
       ]
     },
     {
+      "dir": "2026-12-15-document-understanding-ocr-vs-vlms",
+      "slug": "document-understanding-ocr-vs-vlms",
+      "title": "Document understanding: OCR pipelines vs end-to-end VLMs for PDFs, tables and forms",
+      "hook": "Classic OCR pipelines read every character but lose the structure; vision-language models recover the structure but can invent text that is not on the page. The best current systems combine them, and the right choice depends on whether a wrong digit or a scrambled table costs you more.",
+      "domain": "Multimodal",
+      "format": "landscape",
+      "tags": [
+        "ocr",
+        "document-ai",
+        "vlm",
+        "pdf",
+        "tables"
+      ],
+      "readTime": "17 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4007,
+      "sections": [
+        "Part 1: What makes documents hard",
+        "Part 2: OCR pipelines",
+        "Part 3: End-to-end models",
+        "Part 4: Cost",
+        "Part 5: Hallucination and the hybrid answer",
+        "Part 6: Choosing an approach",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-context-compaction-in-agent-harnesses",
       "slug": "context-compaction-in-agent-harnesses",
       "title": "Context compaction: what agent harnesses throw away when the window fills",
