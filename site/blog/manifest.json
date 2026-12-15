@@ -170,6 +170,35 @@
       ]
     },
     {
+      "dir": "2026-12-15-dpo-from-first-principles",
+      "slug": "dpo-from-first-principles",
+      "title": "DPO from first principles: deriving it from the RLHF objective, and where it parts ways with PPO",
+      "hook": "DPO is exact algebra on the RLHF objective, yet on CodeContests the same model scored 0.0% after DPO and 22.4% after PPO; the gap is in what the derivation assumes about the data.",
+      "domain": "Training and post-training",
+      "format": "paper",
+      "tags": [
+        "dpo",
+        "rlhf",
+        "ppo",
+        "preference-optimization",
+        "alignment"
+      ],
+      "readTime": "17 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4001,
+      "sections": [
+        "Part 1: The RLHF objective",
+        "Part 2: Deriving DPO",
+        "Part 3: What the gradient does, checked on a toy problem",
+        "Part 4: Where DPO and PPO part ways",
+        "Part 5: Choosing between them, and the variants in between",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-context-compaction-in-agent-harnesses",
       "slug": "context-compaction-in-agent-harnesses",
       "title": "Context compaction: what agent harnesses throw away when the window fills",
