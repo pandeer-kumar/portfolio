@@ -46,6 +46,45 @@
       ]
     },
     {
+      "dir": "2026-12-15-context-compaction-in-agent-harnesses",
+      "slug": "context-compaction-in-agent-harnesses",
+      "title": "Context compaction: what agent harnesses throw away when the window fills",
+      "hook": "On SWE-bench, blanking old tool outputs matched LLM summaries at lower cost, and with prompt caching the wrong masking schedule costs more than doing nothing.",
+      "domain": "Agents and harnesses",
+      "format": "deep-dive",
+      "tags": [
+        "agents",
+        "context-engineering",
+        "compaction",
+        "prompt-caching",
+        "harness-design"
+      ],
+      "chapters": 3,
+      "readTime": "38 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "chapterList": [
+        {
+          "file": "01-why-the-window-fills",
+          "title": "Why the window fills, and what a compaction has to keep",
+          "readTime": "11 min",
+          "words": 2577
+        },
+        {
+          "file": "02-masking-clearing-summarizing",
+          "title": "Masking, clearing and summarizing, mechanically",
+          "readTime": "13 min",
+          "words": 2953
+        },
+        {
+          "file": "03-what-each-strategy-loses",
+          "title": "What each strategy loses, and what the evidence says",
+          "readTime": "14 min",
+          "words": 3136
+        }
+      ]
+    },
+    {
       "dir": "2026-12-15-chunking-strategies-compared",
       "slug": "chunking-strategies-compared",
       "title": "Chunking for retrieval: what each strategy cuts, and what it costs",

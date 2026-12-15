@@ -4,3 +4,4 @@ One line per published series: `- <date> | <domain> | <format> | <title> | <slug
 
 - 2026-12-15 | Agents and harnesses | deep-dive | Exactly-once tool calls in agent loops | exactly-once-tool-calls
 - 2026-12-15 | Retrieval and knowledge | landscape | Chunking for retrieval: what each strategy cuts, and what it costs | chunking-strategies-compared
+- 2026-12-15 | Agents and harnesses | deep-dive | Context compaction: what agent harnesses throw away when the window fills | context-compaction-in-agent-harnesses

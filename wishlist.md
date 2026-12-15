@@ -4,6 +4,8 @@ Requested topics for the weekly digest, one per line as `- <topic>`. The next ru
 Each item suggests a domain and format; the run may change the format if the research points elsewhere.
 Items are ordered so that consecutive weeks rotate across domains.
 
+- Planner-executor vs ReAct vs plan-and-replan agent loops: failure modes and token cost of each (domain: Agents and harnesses; format: landscape)
+- Multi-agent fan-out: how sub-agent orchestration duplicates work and conflicts on writes, and the coordination patterns that prevent it (domain: Agents and harnesses; format: deep-dive)
 - How speculative decoding gets its speedup, what sets the acceptance rate, and when it makes latency worse (domain: Inference and serving; format: deep-dive)
 - How indirect prompt injection reaches an agent through tool results and MCP data, and which defences hold up (domain: Security and guardrails; format: deep-dive)
 - How rotary position embeddings work and how context-extension methods (position interpolation, NTK scaling, YaRN) stretch them (domain: Model architecture; format: deep-dive)
@@ -14,7 +16,6 @@ Items are ordered so that consecutive weeks rotate across domains.
 - How vision-language models turn an image into tokens: patching, resolution tiling, and the token-count cost (domain: Multimodal; format: deep-dive)
 - Sparse autoencoders for interpretability: what a feature is, how dictionary learning finds features, and the known limits (domain: Alignment and interpretability; format: paper)
 - How a production coding agent is built, from its published engineering material: loop, tools, context and evaluation (domain: Production case studies; format: case-study)
-- How agent harnesses compact context when the window fills, and what each compaction strategy loses (domain: Agents and harnesses; format: deep-dive)
 - Hybrid search: BM25 plus dense retrieval, and how reciprocal rank fusion and score normalisation merge them (domain: Retrieval and knowledge; format: build)
 - PagedAttention and KV cache memory: fragmentation, block tables, prefix sharing and eviction (domain: Inference and serving; format: deep-dive)
 - Sandboxing agents that run code: containers vs gVisor vs microVMs, and which escape paths each one blocks (domain: Security and guardrails; format: landscape)
@@ -26,7 +27,6 @@ Items are ordered so that consecutive weeks rotate across domains.
 - How speech models stream: chunked encoders, latency budgets, and the end-of-turn detection problem (domain: Multimodal; format: deep-dive)
 - Reward hacking and specification gaming in RL-trained models: documented cases and the detection methods (domain: Alignment and interpretability; format: landscape)
 - How a company scaled a RAG system in production, from its published write-ups: what broke and what fixed it (domain: Production case studies; format: case-study)
-- Planner-executor vs ReAct vs plan-and-replan agent loops: failure modes and token cost of each (domain: Agents and harnesses; format: landscape)
 - Rerankers: cross-encoders vs late interaction (ColBERT), and the latency and recall trade-off of each (domain: Retrieval and knowledge; format: deep-dive)
 - Prefill/decode disaggregation: why the two phases want different hardware, and the cost of moving the KV cache between them (domain: Inference and serving; format: deep-dive)
 - Supply-chain risk in models and agent tools: pickle loading, poisoned weights, malicious MCP servers and skills (domain: Security and guardrails; format: deep-dive)
@@ -38,4 +38,3 @@ Items are ordered so that consecutive weeks rotate across domains.
 - Document understanding: OCR pipelines vs end-to-end VLMs for PDFs, tables and forms (domain: Multimodal; format: landscape)
 - Chain-of-thought faithfulness: does the written reasoning reflect what the model computed? Methods and evidence (domain: Alignment and interpretability; format: paper)
 - An agent system that failed in production, from public post-mortems: what went wrong and what would have caught it (domain: Production case studies; format: case-study)
-- Multi-agent fan-out: how sub-agent orchestration duplicates work and conflicts on writes, and the coordination patterns that prevent it (domain: Agents and harnesses; format: deep-dive)
