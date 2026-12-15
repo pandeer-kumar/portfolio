@@ -965,6 +965,37 @@
       ]
     },
     {
+      "dir": "2026-12-15-chain-of-thought-faithfulness",
+      "slug": "chain-of-thought-faithfulness",
+      "title": "Chain-of-thought faithfulness: does the written reasoning reflect what the model computed? Methods and evidence",
+      "hook": "A model's chain of thought reads like an explanation, but experiments that plant hints, truncate the reasoning or insert mistakes show it often leaves out what actually drove the answer. Reasoning models mentioned hints they used only 25 to 39% of the time, yet monitoring the reasoning still catches things outputs alone would not.",
+      "domain": "Alignment and interpretability",
+      "format": "paper",
+      "tags": [
+        "chain-of-thought",
+        "faithfulness",
+        "interpretability",
+        "monitoring",
+        "alignment"
+      ],
+      "readTime": "18 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4060,
+      "sections": [
+        "Part 1: What faithfulness means and why it is hard to test",
+        "Part 2: Biased prompts and rationalized answers",
+        "Part 3: Intervening on the reasoning",
+        "Part 4: Reasoning models",
+        "Part 5: Simulating the metric",
+        "Part 6: Monitorability rather than faithfulness",
+        "Part 7: Practical implications",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-building-an-agent-eval-suite",
       "slug": "building-an-agent-eval-suite",
       "title": "Building an eval suite for an agent: task design, graders, variance across runs, and how many samples you need",
