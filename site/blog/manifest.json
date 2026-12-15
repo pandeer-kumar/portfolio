@@ -1,6 +1,37 @@
 {
   "posts": [
     {
+      "dir": "2026-12-15-when-test-time-compute-beats-a-bigger-model",
+      "slug": "when-test-time-compute-beats-a-bigger-model",
+      "title": "When test-time compute beats a bigger model: the compute-optimal inference results and their caveats",
+      "hook": "Spending more compute at inference, by sampling many answers, searching with a verifier or letting the model revise, can beat a model 14 times larger at equal FLOPs. It does so on easy and medium questions, when inference volume is low and the verifier is good, and loses on the hardest questions.",
+      "domain": "Reasoning and test-time compute",
+      "format": "paper",
+      "tags": [
+        "test-time-compute",
+        "inference-scaling",
+        "verifiers",
+        "reasoning",
+        "best-of-n"
+      ],
+      "readTime": "17 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4071,
+      "sections": [
+        "Part 1: Ways to spend compute at inference",
+        "Part 2: Snell et al.'s setup and compute-optimal scaling",
+        "Part 3: The FLOPs-matched comparison",
+        "Part 4: Reproducing the shape in a simulation",
+        "Part 5: The caveats",
+        "Part 6: Practical guidance",
+        "Part 7: Cost per correct answer",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-vision-language-image-tokens",
       "slug": "vision-language-image-tokens",
       "title": "How vision-language models turn an image into tokens: patches, projectors, resamplers and dynamic resolution",
