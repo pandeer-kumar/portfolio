@@ -202,6 +202,35 @@
       ]
     },
     {
+      "dir": "2026-12-15-pagedattention-kv-cache",
+      "slug": "pagedattention-kv-cache",
+      "title": "PagedAttention and KV cache memory: fragmentation, block tables, prefix sharing and eviction",
+      "hook": "Before vLLM, serving systems used only 20–38% of their KV cache memory for actual tokens. PagedAttention borrowed virtual memory from operating systems to push that near 100%, and the same block tables made prefix sharing and cache eviction possible.",
+      "domain": "Inference and serving",
+      "format": "deep-dive",
+      "tags": [
+        "kv-cache",
+        "pagedattention",
+        "vllm",
+        "inference",
+        "memory-management"
+      ],
+      "readTime": "18 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4022,
+      "sections": [
+        "Part 1: How big the KV cache is",
+        "Part 2: Why the KV cache fragments",
+        "Part 3: PagedAttention and block tables",
+        "Part 4: Sharing blocks between sequences",
+        "Part 5: Running out of memory: preemption and eviction",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-multi-agent-fan-out-conflicts",
       "slug": "multi-agent-fan-out-conflicts",
       "title": "Multi-agent fan-out: why sub-agents duplicate work and overwrite each other",

@@ -4,7 +4,6 @@ Requested topics for the weekly digest, one per line as `- <topic>`. The next ru
 Each item suggests a domain and format; the run may change the format if the research points elsewhere.
 Items are ordered so that consecutive weeks rotate across domains.
 
-- PagedAttention and KV cache memory: fragmentation, block tables, prefix sharing and eviction (domain: Inference and serving; format: deep-dive)
 - Sandboxing agents that run code: containers vs gVisor vs microVMs, and which escape paths each one blocks (domain: Security and guardrails; format: landscape)
 - Mixture-of-experts routing: top-k gating, load-balancing losses, expert capacity and dropped tokens (domain: Model architecture; format: deep-dive)
 - Benchmark contamination: how it happens, how it is detected, and how much it inflates scores (domain: Evaluation and benchmarks; format: benchmark)
