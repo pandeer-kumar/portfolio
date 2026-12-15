@@ -460,6 +460,36 @@
       ]
     },
     {
+      "dir": "2026-12-15-how-speech-models-stream",
+      "slug": "how-speech-models-stream",
+      "title": "How speech models stream: chunked encoders, latency budgets, and the end-of-turn problem",
+      "hook": "People answer each other after about 230 ms; a voice agent built from batch components takes seconds. Streaming each stage fixes most of the gap, but the biggest remaining wait is deciding the user has finished speaking, and silence alone is a poor signal.",
+      "domain": "Multimodal",
+      "format": "deep-dive",
+      "tags": [
+        "speech",
+        "streaming-asr",
+        "voice-agents",
+        "latency",
+        "turn-taking"
+      ],
+      "readTime": "17 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4009,
+      "sections": [
+        "Part 1: Streaming speech recognition",
+        "Part 2: Making a batch model stream",
+        "Part 3: Where the time goes in a voice agent",
+        "Part 4: The end-of-turn problem",
+        "Part 5: Full-duplex models remove the turn",
+        "Part 6: The output side, interruptions and measurement",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-gpu-memory-math-for-serving",
       "slug": "gpu-memory-math-for-serving",
       "title": "GPU memory math for serving: weights, KV cache and activations, worked through for Llama 3.1 8B and 70B",

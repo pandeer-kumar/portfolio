@@ -26,3 +26,4 @@ One line per published series: `- <date> | <domain> | <format> | <title> | <slug
 - 2026-12-15 | Training and post-training | deep-dive | RL with verifiable rewards: how GRPO-style training works for math and code, and what reward hacking looks like there | rlvr-grpo-reward-hacking
 - 2026-12-15 | Reasoning and test-time compute | paper | Process reward models vs outcome reward models: checking each reasoning step or only the final answer | process-vs-outcome-reward-models
 - 2026-12-15 | AI infrastructure | build | GPU memory math for serving: weights, KV cache and activations, worked through for Llama 3.1 8B and 70B | gpu-memory-math-for-serving
+- 2026-12-15 | Multimodal | deep-dive | How speech models stream: chunked encoders, latency budgets, and the end-of-turn problem | how-speech-models-stream
