@@ -19,7 +19,7 @@ All paths in `site/` are relative (the blog scripts derive the site root from th
 | `site/blog/<yyyy-mm-dd>-<slug>/index.md` | One post: frontmatter, then the whole article |
 | `site/assets/vendor/` | Self-hosted marked and mermaid (CSP allows scripts from `'self'` only) |
 | `scripts/build-blog.py` | Validates post frontmatter, length, sections and diagrams, and writes `site/blog/manifest.json` |
-| `topics.md`, `wishlist.md` | Posts already published, and requested topics for the weekly digest |
+| `topics.md`, `wishlist.md` | Posts already published, and requested topics for the blog digest |
 | `Dockerfile`, `nginx.conf`, `security-headers.conf` | Image: non-root nginx on port 8080, read-only friendly, `/healthz` endpoint |
 | `deploy/portfolio.sh` | Runs or updates the container on the home lab (public or behind Authelia) |
 | `deploy/docker-compose.yml` | Compose version of the same settings |
