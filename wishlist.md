@@ -4,7 +4,6 @@ Requested topics for the weekly digest, one per line as `- <topic>`. The next ru
 Each item suggests a domain and format; the run may change the format if the research points elsewhere.
 Items are ordered so that consecutive weeks rotate across domains.
 
-- Supply-chain risk in models and agent tools: pickle loading, poisoned weights, malicious MCP servers and skills (domain: Security and guardrails; format: deep-dive)
 - State-space and hybrid models: how Mamba-style selective scans work, and why hybrids keep some attention layers (domain: Model architecture; format: paper)
 - Building an eval suite for an agent: task design, graders, variance across runs, and how many samples you need (domain: Evaluation and benchmarks; format: build)
 - Knowledge distillation for LLMs: logit vs sequence-level distillation, and what the student actually inherits (domain: Training and post-training; format: deep-dive)

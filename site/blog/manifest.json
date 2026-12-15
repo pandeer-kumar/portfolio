@@ -59,6 +59,36 @@
       ]
     },
     {
+      "dir": "2026-12-15-supply-chain-risk-models-agent-tools",
+      "slug": "supply-chain-risk-models-agent-tools",
+      "title": "Supply-chain risk in models and agent tools: pickle loading, poisoned weights, malicious MCP servers and skills",
+      "hook": "Loading a model file can run code, a model's weights can carry a hidden behaviour no scanner sees, and an agent tool's description is read by the model as instructions. Each is a supply-chain attack on an AI system, and each needs a different defence.",
+      "domain": "Security and guardrails",
+      "format": "deep-dive",
+      "tags": [
+        "security",
+        "supply-chain",
+        "pickle",
+        "mcp",
+        "agents"
+      ],
+      "readTime": "19 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4367,
+      "sections": [
+        "Part 1: Model files that are programs",
+        "Part 2: Malicious models in the wild",
+        "Part 3: Poisoned weights, attacks with no code",
+        "Part 4: Agent tools, MCP servers",
+        "Part 5: Skills and plugins",
+        "Part 6: A layered defence",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-speculative-decoding-explained",
       "slug": "speculative-decoding-explained",
       "title": "Speculative decoding: where the speedup comes from, and when it turns into a slowdown",
