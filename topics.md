@@ -10,3 +10,4 @@ One line per published series: `- <date> | <domain> | <format> | <title> | <slug
 - 2026-12-15 | Inference and serving | deep-dive | Speculative decoding: where the speedup comes from, and when it turns into a slowdown | speculative-decoding-explained
 - 2026-12-15 | Security and guardrails | deep-dive | Indirect prompt injection: how tool results and MCP servers hijack agents, and which defences hold | indirect-prompt-injection-agents
 - 2026-12-15 | Model architecture | deep-dive | Rotary position embeddings, and how PI, NTK scaling and YaRN stretch them | rope-context-extension
+- 2026-12-15 | Evaluation and benchmarks | deep-dive | LLM-as-judge biases: position, length and self-preference, and how to correct for them | llm-as-judge-biases

@@ -85,6 +85,35 @@
       ]
     },
     {
+      "dir": "2026-12-15-llm-as-judge-biases",
+      "slug": "llm-as-judge-biases",
+      "title": "LLM-as-judge biases: position, length and self-preference, and how to correct for them",
+      "hook": "Swap the order of two answers and a 2023 Claude judge changed its verdict three times out of four; length control lifted AlpacaEval's agreement with human rankings from 0.94 to 0.98.",
+      "domain": "Evaluation and benchmarks",
+      "format": "deep-dive",
+      "tags": [
+        "evaluation",
+        "llm-as-judge",
+        "bias",
+        "benchmarks",
+        "alpacaeval"
+      ],
+      "readTime": "17 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4014,
+      "sections": [
+        "Part 1: How judges are used, and what agreement means",
+        "Part 2: Position bias",
+        "Part 3: Length and style bias",
+        "Part 4: Self-preference and other biases",
+        "Part 5: Building a judge you can trust",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-indirect-prompt-injection-agents",
       "slug": "indirect-prompt-injection-agents",
       "title": "Indirect prompt injection: how tool results and MCP servers hijack agents, and which defences hold",
