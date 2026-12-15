@@ -4,7 +4,6 @@ Requested topics for the weekly digest, one per line as `- <topic>`. The next ru
 Each item suggests a domain and format; the run may change the format if the research points elsewhere.
 Items are ordered so that consecutive weeks rotate across domains.
 
-- How a company scaled a RAG system in production, from its published write-ups: what broke and what fixed it (domain: Production case studies; format: case-study)
 - Rerankers: cross-encoders vs late interaction (ColBERT), and the latency and recall trade-off of each (domain: Retrieval and knowledge; format: deep-dive)
 - Prefill/decode disaggregation: why the two phases want different hardware, and the cost of moving the KV cache between them (domain: Inference and serving; format: deep-dive)
 - Supply-chain risk in models and agent tools: pickle loading, poisoned weights, malicious MCP servers and skills (domain: Security and guardrails; format: deep-dive)

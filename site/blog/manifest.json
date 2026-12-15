@@ -260,6 +260,37 @@
       ]
     },
     {
+      "dir": "2026-12-15-rag-in-production-case-study",
+      "slug": "rag-in-production-case-study",
+      "title": "Scaling a RAG system in production: what broke and what fixed it at DoorDash, with LinkedIn's retrieval lesson",
+      "hook": "DoorDash's support chatbot cut hallucinations by 90% and severe compliance issues by 99%, not with a better model but with a two-tier guardrail, an LLM judge built from reading thousands of transcripts, and regression tests on every prompt change. LinkedIn's matching lesson: chunking threw away the structure that answered the question.",
+      "domain": "Production case studies",
+      "format": "case-study",
+      "tags": [
+        "rag",
+        "production",
+        "guardrails",
+        "llm-evaluation",
+        "customer-support"
+      ],
+      "readTime": "17 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4016,
+      "sections": [
+        "Part 1: The starting point and why RAG",
+        "Part 2: What broke",
+        "Part 3: Fix one, a guardrail on every response",
+        "Part 4: Fix two, an evaluation loop built from transcripts",
+        "Part 5: LinkedIn's lesson, chunking throws away structure",
+        "Part 6: What transfers",
+        "Part 7: Applying it, a rollout sequence",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-production-coding-agent-case-study",
       "slug": "production-coding-agent-case-study",
       "title": "How a production coding agent is built: the loop, the tools, the context and the evaluation, from published engineering material",
