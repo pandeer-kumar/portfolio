@@ -586,6 +586,36 @@
       ]
     },
     {
+      "dir": "2026-12-15-knowledge-distillation-for-llms",
+      "slug": "knowledge-distillation-for-llms",
+      "title": "Knowledge distillation for LLMs: logit vs sequence-level distillation, and what the student actually inherits",
+      "hook": "Distillation trains a small model to imitate a large one, either by matching its full next-token distributions or by fine-tuning on text it generated. The two transfer different things, and a student can inherit the teacher's style without its knowledge, or its hidden traits through data that never mentions them.",
+      "domain": "Training and post-training",
+      "format": "deep-dive",
+      "tags": [
+        "distillation",
+        "training",
+        "small-models",
+        "fine-tuning",
+        "kl-divergence"
+      ],
+      "readTime": "18 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4203,
+      "sections": [
+        "Part 1: The original idea, soft targets",
+        "Part 2: Logit distillation for language models",
+        "Part 3: Sequence-level distillation",
+        "Part 4: Forward KL, reverse KL and on-policy distillation",
+        "Part 5: What the student actually inherits",
+        "Part 6: Choosing a distillation method",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-indirect-prompt-injection-agents",
       "slug": "indirect-prompt-injection-agents",
       "title": "Indirect prompt injection: how tool results and MCP servers hijack agents, and which defences hold",

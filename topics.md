@@ -34,3 +34,4 @@ One line per published series: `- <date> | <domain> | <format> | <title> | <slug
 - 2026-12-15 | Security and guardrails | deep-dive | Supply-chain risk in models and agent tools: pickle loading, poisoned weights, malicious MCP servers and skills | supply-chain-risk-models-agent-tools
 - 2026-12-15 | Model architecture | paper | State-space and hybrid models: how Mamba-style selective scans work, and why hybrids keep some attention layers | state-space-and-hybrid-models
 - 2026-12-15 | Evaluation and benchmarks | build | Building an eval suite for an agent: task design, graders, variance across runs, and how many samples you need | building-an-agent-eval-suite
+- 2026-12-15 | Training and post-training | deep-dive | Knowledge distillation for LLMs: logit vs sequence-level distillation, and what the student actually inherits | knowledge-distillation-for-llms
