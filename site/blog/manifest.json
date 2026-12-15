@@ -380,6 +380,37 @@
       ]
     },
     {
+      "dir": "2026-12-15-prefill-decode-disaggregation",
+      "slug": "prefill-decode-disaggregation",
+      "title": "Prefill/decode disaggregation: why the two phases want different hardware, and the cost of moving the KV cache between them",
+      "hook": "Prefill is compute-bound and decode is memory-bound, so running them on the same GPUs makes each slow the other: one 2,048-token prompt can make a decode step 12 times longer for every user in the batch. Splitting them onto separate GPUs fixes that, at the price of shipping gigabytes of KV cache between machines.",
+      "domain": "Inference and serving",
+      "format": "deep-dive",
+      "tags": [
+        "llm-serving",
+        "disaggregation",
+        "kv-cache",
+        "latency",
+        "gpu"
+      ],
+      "readTime": "17 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4046,
+      "sections": [
+        "Part 1: Two phases, two bottlenecks",
+        "Part 2: What goes wrong when they share GPUs",
+        "Part 3: The colocated answer, chunked prefill",
+        "Part 4: Separating the phases",
+        "Part 5: The price, moving the KV cache",
+        "Part 6: When to disaggregate",
+        "Part 7: Sizing the two pools",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-pagedattention-kv-cache",
       "slug": "pagedattention-kv-cache",
       "title": "PagedAttention and KV cache memory: fragmentation, block tables, prefix sharing and eviction",

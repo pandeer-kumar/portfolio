@@ -4,7 +4,6 @@ Requested topics for the weekly digest, one per line as `- <topic>`. The next ru
 Each item suggests a domain and format; the run may change the format if the research points elsewhere.
 Items are ordered so that consecutive weeks rotate across domains.
 
-- Prefill/decode disaggregation: why the two phases want different hardware, and the cost of moving the KV cache between them (domain: Inference and serving; format: deep-dive)
 - Supply-chain risk in models and agent tools: pickle loading, poisoned weights, malicious MCP servers and skills (domain: Security and guardrails; format: deep-dive)
 - State-space and hybrid models: how Mamba-style selective scans work, and why hybrids keep some attention layers (domain: Model architecture; format: paper)
 - Building an eval suite for an agent: task design, graders, variance across runs, and how many samples you need (domain: Evaluation and benchmarks; format: build)
