@@ -80,6 +80,34 @@
         "Common misconceptions or mistakes",
         "Sources"
       ]
+    },
+    {
+      "dir": "2026-12-15-agent-loop-architectures-compared",
+      "slug": "agent-loop-architectures-compared",
+      "title": "ReAct, plan-and-execute, replanning: what each agent loop costs and how it fails",
+      "hook": "Planning up front cut tokens five-fold on HotpotQA, then scored 17% to ReAct's 32% on WebShop; the difference is whether the next step can be known before the last one runs.",
+      "domain": "Agents and harnesses",
+      "format": "landscape",
+      "tags": [
+        "agents",
+        "react",
+        "planning",
+        "llmcompiler",
+        "token-cost"
+      ],
+      "readTime": "18 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4132,
+      "sections": [
+        "Part 1: Three loops, call by call",
+        "Part 2: Where the tokens go",
+        "Part 3: How each loop fails",
+        "Part 4: Choosing a loop",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
     }
   ]
 }
