@@ -4,7 +4,6 @@ Requested topics for the weekly digest, one per line as `- <topic>`. The next ru
 Each item suggests a domain and format; the run may change the format if the research points elsewhere.
 Items are ordered so that consecutive weeks rotate across domains.
 
-- Self-consistency and best-of-n: how much accuracy each extra sample buys, and where the curve flattens (domain: Reasoning and test-time compute; format: deep-dive)
 - What actually limits LLM training throughput: data, tensor, pipeline and expert parallelism and their communication costs (domain: AI infrastructure; format: deep-dive)
 - How vision-language models turn an image into tokens: patching, resolution tiling, and the token-count cost (domain: Multimodal; format: deep-dive)
 - Sparse autoencoders for interpretability: what a feature is, how dictionary learning finds features, and the known limits (domain: Alignment and interpretability; format: paper)

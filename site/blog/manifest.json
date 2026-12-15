@@ -29,6 +29,35 @@
       ]
     },
     {
+      "dir": "2026-12-15-self-consistency-best-of-n",
+      "slug": "self-consistency-best-of-n",
+      "title": "Self-consistency and best-of-n: how much each extra sample buys, and where the curve flattens",
+      "hook": "Majority voting lifted PaLM's GSM8K score by 17.9 points, then flattened; with an automatic checker, 250 samples took one model from 15.9% to 56% on SWE-bench Lite. What decides the curve is how the answer gets picked.",
+      "domain": "Reasoning and test-time compute",
+      "format": "deep-dive",
+      "tags": [
+        "test-time-compute",
+        "self-consistency",
+        "best-of-n",
+        "sampling",
+        "verifiers"
+      ],
+      "readTime": "18 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4031,
+      "sections": [
+        "Part 1: Three ways to use n samples",
+        "Part 2: Coverage and why it keeps growing",
+        "Part 3: Majority voting and where it flattens",
+        "Part 4: Best-of-n and the verifier's limit",
+        "Part 5: Choosing a sample budget",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-rope-context-extension",
       "slug": "rope-context-extension",
       "title": "Rotary position embeddings, and how PI, NTK scaling and YaRN stretch them",
