@@ -57,6 +57,34 @@
       ]
     },
     {
+      "dir": "2026-12-15-indirect-prompt-injection-agents",
+      "slug": "indirect-prompt-injection-agents",
+      "title": "Indirect prompt injection: how tool results and MCP servers hijack agents, and which defences hold",
+      "hook": "Defences that cut attack success below 2% were bypassed more than 90% of the time by adaptive attackers; the ones that hold don't ask the model to resist, they limit what it can do after reading untrusted text.",
+      "domain": "Security and guardrails",
+      "format": "deep-dive",
+      "tags": [
+        "prompt-injection",
+        "agent-security",
+        "mcp",
+        "tool-use",
+        "defences"
+      ],
+      "readTime": "18 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4041,
+      "sections": [
+        "Part 1: How injected text reaches the model",
+        "Part 2: What makes an injection dangerous",
+        "Part 3: Defences that lower the odds",
+        "Part 4: Defences that hold by construction",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-exactly-once-tool-calls",
       "slug": "exactly-once-tool-calls",
       "title": "Exactly-once tool calls in agent loops",
