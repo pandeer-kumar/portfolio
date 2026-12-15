@@ -21,19 +21,28 @@
   }
 
   // ---------- List page ----------
-  function featured(p) {
-    return `<a class="feature" href="${href(p.dir)}">
-      <div class="meta">${meta(p)}</div>
-      <h2>${esc(p.title)}</h2>
-      <p>${esc(p.hook)}</p>
-      <div class="foot">${tags(p)}<time datetime="${p.date}">${fmtDate(p.date)}</time></div>
-    </a>`;
+  // Each domain gets its own hue, so tiles from one topic share a colour.
+  const HUES = {
+    'Agents and harnesses': 225, 'Inference and serving': 28, 'Model architecture': 275,
+    'Retrieval and knowledge': 160, 'Security and guardrails': 350, 'Evaluation and benchmarks': 48,
+    'Training and post-training': 200, 'Reasoning and test-time compute': 300, 'AI infrastructure': 15,
+    'Multimodal': 185, 'Alignment and interpretability': 125, 'Production case studies': 250,
+  };
+  function hue(d) {
+    if (d in HUES) return HUES[d];
+    let h = 0;
+    for (const c of d) h = (h * 31 + c.charCodeAt(0)) % 360;
+    return h;
   }
-  function row(p) {
-    return `<li><a class="row" href="${href(p.dir)}">
-      <time datetime="${p.date}">${fmtDate(p.date)}</time>
-      <div class="body"><h3>${esc(p.title)}</h3><p>${esc(p.hook)}</p><div class="meta">${meta(p)}</div></div>
-      <span class="go" aria-hidden="true">→</span>
+  function tile(p) {
+    return `<li><a class="tile" href="${href(p.dir)}" style="--h:${hue(p.domain)}">
+      <div class="band"><span class="mono">${esc(p.domain)}</span><span class="fmt">${esc(p.format)}</span></div>
+      <div class="tile-body">
+        <h2>${esc(p.title)}</h2>
+        <p>${esc(p.hook)}</p>
+        ${tags(p)}
+      </div>
+      <div class="tile-foot"><span>${esc(p.readTime)} read</span><time datetime="${p.date}">${fmtDate(p.date)}</time></div>
     </a></li>`;
   }
 
@@ -51,8 +60,7 @@
       `<button type="button" data-d="${esc(d)}" aria-pressed="${i === 0}">${esc(d)}</button>`).join('');
     const draw = (d) => {
       const list = d === 'All' ? posts : posts.filter((p) => p.domain === d);
-      const [first, ...rest] = list;
-      el.innerHTML = featured(first) + (rest.length ? `<ol class="rows">${rest.map(row).join('')}</ol>` : '');
+      el.innerHTML = `<ol class="tiles">${list.map(tile).join('')}</ol>`;
     };
     filters.addEventListener('click', (e) => {
       const b = e.target.closest('button');
