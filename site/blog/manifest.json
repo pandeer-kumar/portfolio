@@ -260,6 +260,37 @@
       ]
     },
     {
+      "dir": "2026-12-15-rerankers-cross-encoders-vs-colbert",
+      "slug": "rerankers-cross-encoders-vs-colbert",
+      "title": "Rerankers: cross-encoders vs late interaction (ColBERT), and the latency and recall trade-off of each",
+      "hook": "Re-ranking BM25's top 1,000 on MS MARCO, a BERT cross-encoder took 10.7 seconds per query; ColBERT took 61 milliseconds for nearly the same MRR@10. Why reading the query and document together is accurate and slow, why late interaction is the compromise, and how to stack them.",
+      "domain": "Retrieval and knowledge",
+      "format": "deep-dive",
+      "tags": [
+        "reranking",
+        "cross-encoders",
+        "colbert",
+        "retrieval",
+        "rag"
+      ],
+      "readTime": "17 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4044,
+      "sections": [
+        "Part 1: Three ways to score a query against a document",
+        "Part 2: What the difference costs",
+        "Part 3: Why token-level matching holds up",
+        "Part 4: The storage cost of late interaction",
+        "Part 5: Choosing and combining",
+        "Part 6: Making each one work in practice",
+        "Part 7: A worked decision",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-rag-in-production-case-study",
       "slug": "rag-in-production-case-study",
       "title": "Scaling a RAG system in production: what broke and what fixed it at DoorDash, with LinkedIn's retrieval lesson",

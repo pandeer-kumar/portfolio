@@ -29,3 +29,4 @@ One line per published series: `- <date> | <domain> | <format> | <title> | <slug
 - 2026-12-15 | Multimodal | deep-dive | How speech models stream: chunked encoders, latency budgets, and the end-of-turn problem | how-speech-models-stream
 - 2026-12-15 | Alignment and interpretability | landscape | Reward hacking and specification gaming in RL-trained models: documented cases and how they are detected | reward-hacking-specification-gaming
 - 2026-12-15 | Production case studies | case-study | Scaling a RAG system in production: what broke and what fixed it at DoorDash, with LinkedIn's retrieval lesson | rag-in-production-case-study
+- 2026-12-15 | Retrieval and knowledge | deep-dive | Rerankers: cross-encoders vs late interaction (ColBERT), and the latency and recall trade-off of each | rerankers-cross-encoders-vs-colbert
