@@ -89,6 +89,36 @@
       ]
     },
     {
+      "dir": "2026-12-15-state-space-and-hybrid-models",
+      "slug": "state-space-and-hybrid-models",
+      "title": "State-space and hybrid models: how Mamba-style selective scans work, and why hybrids keep some attention layers",
+      "hook": "Mamba replaces attention with a recurrence whose memory does not grow with the context, and trains it in parallel with a scan. The catch is that a fixed-size state cannot hold everything, so the models that work best at scale keep a few attention layers for exact recall.",
+      "domain": "Model architecture",
+      "format": "paper",
+      "tags": [
+        "mamba",
+        "state-space-models",
+        "architecture",
+        "attention",
+        "long-context"
+      ],
+      "readTime": "19 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4130,
+      "sections": [
+        "Part 1: State-space models before Mamba",
+        "Part 2: Mamba's selective scan",
+        "Part 3: What a fixed state cannot do",
+        "Part 4: Hybrids",
+        "Part 5: Why a few attention layers are enough",
+        "Part 6: Choosing an architecture",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-speculative-decoding-explained",
       "slug": "speculative-decoding-explained",
       "title": "Speculative decoding: where the speedup comes from, and when it turns into a slowdown",
