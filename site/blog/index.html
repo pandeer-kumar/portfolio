@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="../assets/blog.css?v=3">
+<link rel="stylesheet" href="../assets/blog.css?v=4">
 </head>
 <body>
 <header class="nav">
@@ -29,10 +29,11 @@
     <p class="lede">Long-form explainers on one narrow topic at a time: models, training, inference, agents, retrieval, evaluation, security and the systems around them. Each one is a single page, mechanism first, with sources.</p>
     <p class="ai-note">Researched and written by an AI model on a schedule. Sources are listed at the end of every article.</p>
   </header>
+  <div class="search"><label for="q" class="sr-only">Search articles</label><input id="q" type="search" placeholder="Search titles, topics, tags…  ( / )" autocomplete="off" spellcheck="false"></div>
   <div class="toolbar"><div class="filters" id="filters" role="group" aria-label="Filter by domain"></div><span id="count"></span></div>
   <div id="posts" aria-live="polite"><p class="muted">Loading…</p></div>
 </main>
 
-<script src="../assets/blog.js?v=3"></script>
+<script src="../assets/blog.js?v=4"></script>
 </body>
 </html>

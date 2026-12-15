@@ -58,18 +58,40 @@
     const filters = $('filters');
     filters.innerHTML = ['All', ...domains].map((d, i) =>
       `<button type="button" data-d="${esc(d)}" aria-pressed="${i === 0}">${esc(d)}</button>`).join('');
-    const draw = (d) => {
-      const list = d === 'All' ? posts : posts.filter((p) => p.domain === d);
-      el.innerHTML = `<ol class="tiles">${list.map(tile).join('')}</ol>`;
+    // Search matches every word of the query against the title, hook, domain, format, tags
+    // and section headings, so "kv cache eviction" finds posts that mention all three.
+    const norm = (t) => t.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ');
+    const hay = new Map(posts.map((p) => [p, norm([p.title, p.hook, p.domain, p.format, ...p.tags, ...(p.sections || [])].join(' '))]));
+    const q = $('q');
+    let domain = 'All';
+    const draw = () => {
+      const words = norm(q.value).split(' ').filter(Boolean);
+      const list = posts.filter((p) => (domain === 'All' || p.domain === domain)
+        && words.every((w) => hay.get(p).includes(w)));
+      el.innerHTML = list.length ? `<ol class="tiles">${list.map(tile).join('')}</ol>`
+        : `<p class="muted">No articles match${q.value.trim() ? ` “${esc(q.value.trim())}”` : ''}${domain !== 'All' ? ` in ${esc(domain)}` : ''}.</p>`;
+      const n = list.length, all = posts.length;
+      $('count').textContent = n === all ? `${all} ${all === 1 ? 'article' : 'articles'}` : `${n} of ${all} articles`;
+      const u = new URL(location.href);
+      if (q.value.trim()) u.searchParams.set('q', q.value.trim()); else u.searchParams.delete('q');
+      history.replaceState(null, '', u);
     };
     filters.addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (!b) return;
       filters.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      draw(b.dataset.d);
+      domain = b.dataset.d;
+      draw();
     });
-    $('count').textContent = `${posts.length} ${posts.length === 1 ? 'article' : 'articles'}`;
-    draw('All');
+    q.value = new URLSearchParams(location.search).get('q') || '';
+    q.addEventListener('input', draw);
+    q.addEventListener('keydown', (e) => { if (e.key === 'Escape') { q.value = ''; draw(); } });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== q && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+        e.preventDefault(); q.focus();
+      }
+    });
+    draw();
   }
 
   // ---------- Article page ----------
