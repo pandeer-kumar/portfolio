@@ -542,6 +542,35 @@
       ]
     },
     {
+      "dir": "2026-12-15-benchmark-contamination",
+      "slug": "benchmark-contamination",
+      "title": "Benchmark contamination: how test sets leak into training data, how leaks are detected, and how much they inflate scores",
+      "hook": "A Llama-2 13B trained on paraphrased MMLU questions scored 85.9 and passed n-gram decontamination. Fresh test sets put real inflation at up to 8 points on GSM8K for some model families and near zero for others. How leaks happen, five ways to detect them, and how to measure what they are worth.",
+      "domain": "Evaluation and benchmarks",
+      "format": "benchmark",
+      "tags": [
+        "benchmarks",
+        "contamination",
+        "evaluation",
+        "memorization",
+        "membership-inference"
+      ],
+      "readTime": "19 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4289,
+      "sections": [
+        "Part 1: How test data gets into training data",
+        "Part 2: Detection with access to the training data",
+        "Part 3: Detection without the training data",
+        "Part 4: Measuring how much contamination inflates scores",
+        "Part 5: Preventing contamination and evaluating around it",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-agent-loop-architectures-compared",
       "slug": "agent-loop-architectures-compared",
       "title": "ReAct, plan-and-execute, replanning: what each agent loop costs and how it fails",

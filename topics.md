@@ -22,3 +22,4 @@ One line per published series: `- <date> | <domain> | <format> | <title> | <slug
 - 2026-12-15 | Security and guardrails | landscape | Sandboxing agents that run code: containers vs gVisor vs microVMs, and which escape paths each one blocks | sandboxing-code-running-agents
 - 2026-12-15 | Agents and harnesses | deep-dive | Choosing a harness and context strategy for a complex agent system: compaction, notes, session resets or sub-agents | choosing-harness-context-strategy
 - 2026-12-15 | Model architecture | deep-dive | Mixture-of-experts routing: top-k gating, load-balancing losses, expert capacity and dropped tokens | moe-routing-load-balancing
+- 2026-12-15 | Evaluation and benchmarks | benchmark | Benchmark contamination: how test sets leak into training data, how leaks are detected, and how much they inflate scores | benchmark-contamination
