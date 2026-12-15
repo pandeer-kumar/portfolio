@@ -4,7 +4,6 @@ Requested topics for the weekly digest, one per line as `- <topic>`. The next ru
 Each item suggests a domain and format; the run may change the format if the research points elsewhere.
 Items are ordered so that consecutive weeks rotate across domains.
 
-- How speculative decoding gets its speedup, what sets the acceptance rate, and when it makes latency worse (domain: Inference and serving; format: deep-dive)
 - How indirect prompt injection reaches an agent through tool results and MCP data, and which defences hold up (domain: Security and guardrails; format: deep-dive)
 - How rotary position embeddings work and how context-extension methods (position interpolation, NTK scaling, YaRN) stretch them (domain: Model architecture; format: deep-dive)
 - LLM-as-judge biases (position, verbosity, self-preference): how they are measured and how to correct for them (domain: Evaluation and benchmarks; format: deep-dive)

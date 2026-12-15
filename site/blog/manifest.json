@@ -1,6 +1,34 @@
 {
   "posts": [
     {
+      "dir": "2026-12-15-speculative-decoding-explained",
+      "slug": "speculative-decoding-explained",
+      "title": "Speculative decoding: where the speedup comes from, and when it turns into a slowdown",
+      "hook": "Checking five guessed tokens costs a 70B model about as much as generating one, which is the whole trick; at batch 128 the same trick makes decoding slower.",
+      "domain": "Inference and serving",
+      "format": "deep-dive",
+      "tags": [
+        "inference",
+        "speculative-decoding",
+        "latency",
+        "serving",
+        "gpu"
+      ],
+      "readTime": "18 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4028,
+      "sections": [
+        "Part 1: Why one more token is almost free",
+        "Part 2: The algorithm, and why the output is unchanged",
+        "Part 3: What sets the acceptance rate",
+        "Part 4: When speculative decoding makes things slower",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-multi-agent-fan-out-conflicts",
       "slug": "multi-agent-fan-out-conflicts",
       "title": "Multi-agent fan-out: why sub-agents duplicate work and overwrite each other",

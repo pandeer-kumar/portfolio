@@ -7,3 +7,4 @@ One line per published series: `- <date> | <domain> | <format> | <title> | <slug
 - 2026-12-15 | Agents and harnesses | deep-dive | Context compaction: what agent harnesses throw away when the window fills | context-compaction-in-agent-harnesses
 - 2026-12-15 | Agents and harnesses | landscape | ReAct, plan-and-execute, replanning: what each agent loop costs and how it fails | agent-loop-architectures-compared
 - 2026-12-15 | Agents and harnesses | deep-dive | Multi-agent fan-out: why sub-agents duplicate work and overwrite each other | multi-agent-fan-out-conflicts
+- 2026-12-15 | Inference and serving | deep-dive | Speculative decoding: where the speedup comes from, and when it turns into a slowdown | speculative-decoding-explained
