@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="../assets/blog.css?v=5">
+<link rel="stylesheet" href="../assets/blog.css?v=6">
 </head>
 <body>
 <header class="nav">
@@ -180,6 +180,46 @@ flowchart TD
     PUB -->|"live at its hostname"| L1["Anyone can open it"]
     PRV -->|"live at its hostname"| L2["Password plus second factor first"]
 </pre><figcaption>Choosing the access mode for a new service: only things meant for strangers go public; everything else gets the login middleware.</figcaption></figure>
+
+<h2>What I've built</h2>
+<p>Two of the private apps on the lab are my own, written to scratch a specific itch and to learn the pieces underneath. The screenshots below come from local copies running on made-up demo data, not from the real instances.</p>
+
+<div class="apps">
+<section class="app-card">
+  <a class="shot" href="../assets/homelab/doodles.webp"><img src="../assets/homelab/doodles.webp" width="1600" height="894" loading="lazy" alt="Doodles showing a note titled Home lab roadmap with a folder tree, checklists and a table, in dark mode"></a>
+  <div class="app-body">
+    <div class="app-head"><h3>Doodles</h3><span class="badge priv">Private · behind login</span></div>
+    <p>A notes app for Markdown files that live in a git repository. Notes render as you type, drawings are made in an embedded whiteboard and saved as images that still open for editing, and every change is committed and synced to a remote on a timer.</p>
+    <ul>
+      <li><strong>Built with:</strong> a standard-library Python server, a live-preview Markdown editor and a bundled whiteboard; no database, the files are the source of truth.</li>
+      <li><strong>Interesting parts:</strong> a one-editor-at-a-time lock that hands over when a tab goes idle, saves that refuse to overwrite a newer version, and automatic git sync that never loses either side of a conflict.</li>
+      <li><strong>What it taught me:</strong> concurrency without a database, how editors map text to rendered output, and how to make git usable as a sync engine.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="app-card">
+  <a class="shot" href="../assets/homelab/traffic.webp"><img src="../assets/homelab/traffic.webp" width="1600" height="894" loading="lazy" alt="Traffic dashboard with totals, an hourly stacked bar chart per container over seven days, a country to container flow chart and a response code breakdown"></a>
+  <div class="app-body">
+    <div class="app-head"><h3>Traffic</h3><span class="badge priv">Private · behind login</span></div>
+    <p>A dashboard for everything that reaches the lab. It tails the reverse proxy's JSON access log into SQLite and shows requests, visitors, errors and latency per container, where visitors come from, which bots are knocking, and the latest requests.</p>
+    <ul>
+      <li><strong>Built with:</strong> Python and SQLite on the server, hand-written charts in the browser; no analytics service and no cookies.</li>
+      <li><strong>Interesting parts:</strong> following a log file across rotation without double-counting, bucketing time series in SQL, a visitor estimate from a hash instead of stored identities, and separating bots from people.</li>
+      <li><strong>What it taught me:</strong> what real internet traffic to a small site looks like, mostly scanners, and how to answer questions from logs without shipping them anywhere.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="app-card no-shot">
+  <div class="app-body">
+    <div class="app-head"><h3>This site and its blog pipeline</h3><span class="badge pub">Public</span></div>
+    <p>A static site with a blog whose posts are written as Markdown, checked by a build script for structure, diagrams and length, and published as a container image and to GitHub Pages on every push. The deployment section above is how it gets here.</p>
+  </div>
+</section>
+</div>
+
+<p>Alongside these, the lab runs a few third-party tools I configure but did not write: the reverse proxy, the login service and an uptime monitor.</p>
 
 <h2>Security model</h2>
 <p>An attacker has to get through several independent layers, and the last one for private apps needs something only the owner holds.</p>
