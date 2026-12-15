@@ -1027,6 +1027,39 @@
       ]
     },
     {
+      "dir": "2026-12-15-building-a-ticket-processing-harness",
+      "slug": "building-a-ticket-processing-harness",
+      "title": "Building an LLM harness from scratch for thousands of Jira, Zendesk and ServiceNow tickets: connectors, prompt registry and guardrails",
+      "hook": "Processing a thousand support tickets with a model is mostly not a model problem. It is pagination and rate limits, redaction before anything leaves your network, prompts that are versioned like code, outputs that are validated against an allow-list, and a checkpoint that survives a crash. In a toy run, a crash at ticket 600 meant 49 tickets were processed twice, which is why every write-back has to be idempotent.",
+      "domain": "Agents and harnesses",
+      "format": "build",
+      "tags": [
+        "harness",
+        "batch-processing",
+        "prompt-registry",
+        "guardrails",
+        "ticketing"
+      ],
+      "readTime": "24 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 5496,
+      "sections": [
+        "Part 1: What the harness is for",
+        "Part 2: Connectors and normalization",
+        "Part 3: Redaction and data minimization",
+        "Part 4: The prompt registry",
+        "Part 5: Guardrails",
+        "Part 6: Calling the model at volume",
+        "Part 7: Checkpointing, idempotency and resume",
+        "Part 8: Evaluation and operations",
+        "Part 9: A build order",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-benchmark-contamination",
       "slug": "benchmark-contamination",
       "title": "Benchmark contamination: how test sets leak into training data, how leaks are detected, and how much they inflate scores",

@@ -40,3 +40,4 @@ One line per published series: `- <date> | <domain> | <format> | <title> | <slug
 - 2026-12-15 | Multimodal | landscape | Document understanding: OCR pipelines vs end-to-end VLMs for PDFs, tables and forms | document-understanding-ocr-vs-vlms
 - 2026-12-15 | Alignment and interpretability | paper | Chain-of-thought faithfulness: does the written reasoning reflect what the model computed? Methods and evidence | chain-of-thought-faithfulness
 - 2026-12-15 | Production case studies | case-study | An agent system that failed in production, from public post-mortems: what went wrong and what would have caught it | agent-failures-in-production-post-mortems
+- 2026-12-15 | Agents and harnesses | build | Building an LLM harness from scratch for thousands of Jira, Zendesk and ServiceNow tickets: connectors, prompt registry and guardrails | building-a-ticket-processing-harness
