@@ -460,6 +460,38 @@
       ]
     },
     {
+      "dir": "2026-12-15-gpu-memory-math-for-serving",
+      "slug": "gpu-memory-math-for-serving",
+      "title": "GPU memory math for serving: weights, KV cache and activations, worked through for Llama 3.1 8B and 70B",
+      "hook": "Llama 3.1 70B needs 141 GB just for bf16 weights, so two 80 GB H100s look like enough. They are not, once the utilization cap and runtime overhead are counted. A calculator built from config.json shows where every gigabyte goes and how many users fit.",
+      "domain": "AI infrastructure",
+      "format": "build",
+      "tags": [
+        "gpu-memory",
+        "kv-cache",
+        "llm-serving",
+        "capacity-planning",
+        "vllm"
+      ],
+      "readTime": "19 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4070,
+      "sections": [
+        "Part 1: What occupies GPU memory while serving",
+        "Part 2: Weights, counted from the config",
+        "Part 3: The KV cache, one token at a time",
+        "Part 4: The full budget, on real setups",
+        "Part 5: From tokens to users",
+        "Part 6: Memory capacity also sets speed",
+        "Part 7: How KV memory is allocated",
+        "Part 8: Sizing a deployment, step by step",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-exactly-once-tool-calls",
       "slug": "exactly-once-tool-calls",
       "title": "Exactly-once tool calls in agent loops",

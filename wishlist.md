@@ -4,7 +4,6 @@ Requested topics for the weekly digest, one per line as `- <topic>`. The next ru
 Each item suggests a domain and format; the run may change the format if the research points elsewhere.
 Items are ordered so that consecutive weeks rotate across domains.
 
-- GPU memory math for serving: weights, KV cache and activations, worked through for one model at several batch sizes (domain: AI infrastructure; format: build)
 - How speech models stream: chunked encoders, latency budgets, and the end-of-turn detection problem (domain: Multimodal; format: deep-dive)
 - Reward hacking and specification gaming in RL-trained models: documented cases and the detection methods (domain: Alignment and interpretability; format: landscape)
 - How a company scaled a RAG system in production, from its published write-ups: what broke and what fixed it (domain: Production case studies; format: case-study)
