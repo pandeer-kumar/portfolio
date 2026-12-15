@@ -173,6 +173,35 @@
       ]
     },
     {
+      "dir": "2026-12-15-production-coding-agent-case-study",
+      "slug": "production-coding-agent-case-study",
+      "title": "How a production coding agent is built: the loop, the tools, the context and the evaluation, from published engineering material",
+      "hook": "Anthropic's SWE-bench agent was a prompt, a bash tool and an edit tool, and it scored 49%. SWE-agent's ablations show that interface details like a 100-line file viewer were worth several points each. This case study follows what the published material says about each layer of a coding agent.",
+      "domain": "Production case studies",
+      "format": "case-study",
+      "tags": [
+        "coding-agents",
+        "agent-harness",
+        "tool-design",
+        "context-engineering",
+        "swe-bench"
+      ],
+      "readTime": "18 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4010,
+      "sections": [
+        "Part 1: The loop, kept deliberately simple",
+        "Part 2: Tools designed for a model, not a human",
+        "Part 3: Managing the context window",
+        "Part 4: Control surfaces: instructions, permissions and hooks",
+        "Part 5: Evaluating the agent",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-multi-agent-fan-out-conflicts",
       "slug": "multi-agent-fan-out-conflicts",
       "title": "Multi-agent fan-out: why sub-agents duplicate work and overwrite each other",
