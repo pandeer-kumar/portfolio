@@ -17,3 +17,4 @@ One line per published series: `- <date> | <domain> | <format> | <title> | <slug
 - 2026-12-15 | Multimodal | deep-dive | How vision-language models turn an image into tokens: patches, projectors, resamplers and dynamic resolution | vision-language-image-tokens
 - 2026-12-15 | Alignment and interpretability | paper | Sparse autoencoders for interpretability: how they pull features out of superposition, and what they still miss | sparse-autoencoders-interpretability
 - 2026-12-15 | Production case studies | case-study | How a production coding agent is built: the loop, the tools, the context and the evaluation, from published engineering material | production-coding-agent-case-study
+- 2026-12-15 | Retrieval and knowledge | build | Hybrid search: BM25 plus dense retrieval, and how reciprocal rank fusion and score normalization merge them | hybrid-search-bm25-dense-fusion
