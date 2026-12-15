@@ -259,6 +259,35 @@
       ]
     },
     {
+      "dir": "2026-12-15-process-vs-outcome-reward-models",
+      "slug": "process-vs-outcome-reward-models",
+      "title": "Process reward models vs outcome reward models: checking each reasoning step or only the final answer",
+      "hook": "Picking the best of 1,860 solutions, a step-checking verifier solved 78.2% of MATH problems against 72.4% for one that judged only answers. But automatic step labels mark up to half of wrong steps as fine, and best-of-N scoring rewards right answers reached by wrong reasoning.",
+      "domain": "Reasoning and test-time compute",
+      "format": "paper",
+      "tags": [
+        "reward-models",
+        "process-supervision",
+        "verifiers",
+        "best-of-n",
+        "math-reasoning"
+      ],
+      "readTime": "18 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4027,
+      "sections": [
+        "Part 1: Two ways to judge a solution",
+        "Part 2: The two foundational comparisons",
+        "Part 3: Where step labels come from",
+        "Part 4: Best-of-N, and what it rewards",
+        "Part 5: PRMs in training, and when to use which",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-pagedattention-kv-cache",
       "slug": "pagedattention-kv-cache",
       "title": "PagedAttention and KV cache memory: fragmentation, block tables, prefix sharing and eviction",

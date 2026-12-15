@@ -24,3 +24,4 @@ One line per published series: `- <date> | <domain> | <format> | <title> | <slug
 - 2026-12-15 | Model architecture | deep-dive | Mixture-of-experts routing: top-k gating, load-balancing losses, expert capacity and dropped tokens | moe-routing-load-balancing
 - 2026-12-15 | Evaluation and benchmarks | benchmark | Benchmark contamination: how test sets leak into training data, how leaks are detected, and how much they inflate scores | benchmark-contamination
 - 2026-12-15 | Training and post-training | deep-dive | RL with verifiable rewards: how GRPO-style training works for math and code, and what reward hacking looks like there | rlvr-grpo-reward-hacking
+- 2026-12-15 | Reasoning and test-time compute | paper | Process reward models vs outcome reward models: checking each reasoning step or only the final answer | process-vs-outcome-reward-models
