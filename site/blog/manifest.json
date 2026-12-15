@@ -484,6 +484,35 @@
       ]
     },
     {
+      "dir": "2026-12-15-choosing-harness-context-strategy",
+      "slug": "choosing-harness-context-strategy",
+      "title": "Choosing a harness and context strategy for a complex agent system: compaction, notes, session resets or sub-agents",
+      "hook": "On a 2,000-turn task, masking alone overflowed a 200k window, masking plus summaries cost 29.7M token-units and fresh sessions with a progress file cost 24.7M. Which one wins depends on where the task's state can live.",
+      "domain": "Agents and harnesses",
+      "format": "deep-dive",
+      "tags": [
+        "agents",
+        "harness-design",
+        "context-engineering",
+        "compaction",
+        "multi-agent"
+      ],
+      "readTime": "27 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 6287,
+      "sections": [
+        "Part 1: What a harness decides",
+        "Part 2: The questions that pick the design",
+        "Part 3: The strategies, from lightest to most structural",
+        "Part 4: A cost model of one long task",
+        "Part 5: Designs for three kinds of complex system",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-agent-loop-architectures-compared",
       "slug": "agent-loop-architectures-compared",
       "title": "ReAct, plan-and-execute, replanning: what each agent loop costs and how it fails",
