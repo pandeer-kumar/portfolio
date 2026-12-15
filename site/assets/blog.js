@@ -234,9 +234,9 @@
       const r = await fetch(`${ROOT}blog/${p.dir}/index.md`, {cache: 'no-cache'});
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const md = (await r.text()).replace(/^---\n[\s\S]*?\n---\n/, '');
-      document.title = `${p.title} · Writing`;
+      document.title = `${p.title} · Blog`;
       $('head').innerHTML = `
-        <a class="crumb" href="${ROOT}blog/">← All writing</a>
+        <a class="crumb" href="${ROOT}blog/">← All posts</a>
         <div class="meta">${meta(p)}</div>
         <h1>${esc(p.title)}</h1>
         <p class="lede">${esc(p.hook)}</p>
@@ -249,7 +249,7 @@
       buildToc(heads);
 
       const others = posts.filter((x) => x.dir !== p.dir).slice(0, 3);
-      $('more').innerHTML = others.length ? `<h2 class="mono">More writing</h2><div class="more-grid">${others.map((o) =>
+      $('more').innerHTML = others.length ? `<h2 class="mono">More posts</h2><div class="more-grid">${others.map((o) =>
         `<a href="${href(o.dir)}"><div class="meta">${meta(o)}</div><h3>${esc(o.title)}</h3></a>`).join('')}</div>` : '';
 
       // Old chapter links (&c=02-...) land on the matching part of the single page.

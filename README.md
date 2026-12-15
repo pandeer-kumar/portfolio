@@ -14,7 +14,8 @@ All paths in `site/` are relative (the blog scripts derive the site root from th
 | `site/index.html` | Page markup |
 | `site/assets/styles.css` | Styles (light/dark themes, scroll scenes) |
 | `site/assets/main.js` | Scroll-driven scenes and theme toggle |
-| `site/blog/` | Writing: `index.html` lists posts, `read.html` renders one post as a single page with contents, progress bar and Mermaid diagrams |
+| `site/blog/` | Blog: `index.html` lists posts, `read.html` renders one post as a single page with contents, progress bar and Mermaid diagrams |
+| `site/homelab/index.html`, `site/assets/homelab.js` | Home lab page: how the self-hosted copy is networked, protected and deployed (design only, no configuration values) |
 | `site/blog/<yyyy-mm-dd>-<slug>/index.md` | One post: frontmatter, then the whole article |
 | `site/assets/vendor/` | Self-hosted marked and mermaid (CSP allows scripts from `'self'` only) |
 | `scripts/build-blog.py` | Validates post frontmatter, length, sections and diagrams, and writes `site/blog/manifest.json` |

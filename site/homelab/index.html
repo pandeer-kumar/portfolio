@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home lab · Abhishek Kumar</title>
+<meta name="description" content="How the home lab behind this site works: networking with an outbound-only tunnel, single sign-on with two-factor login, and container deployments from GitHub Actions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/blog.css?v=5">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><i aria-hidden="true"></i>Abhishek Kumar</a>
+    <ul>
+      <li><a href="../">Home</a></li>
+      <li><a href="../blog/">Blog</a></li>
+      <li><a href="./" aria-current="page">Home lab</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="post wrap">
+  <header class="post-hero">
+    <div class="meta"><span class="mono">Infrastructure</span><span class="dot"></span><span>Self-hosted</span><span class="dot"></span><span>Architecture notes</span></div>
+    <h1>Home lab</h1>
+    <p class="lede">The machine that serves this site and a handful of private tools: how traffic reaches it without opening a single port at home, how private apps sit behind a two-factor login, and how a push to GitHub becomes a running container.</p>
+    <p class="ai-note">This page describes the design, not the configuration: no addresses, identifiers, credentials, versions or internal hostnames are published here.</p>
+  </header>
+
+  <div class="post-grid">
+    <article class="md" id="article">
+
+<h2>At a glance</h2>
+<p>Everything runs as containers on one machine at home. Nothing on the home network accepts connections from the internet. Instead, the machine opens an outbound, encrypted tunnel to Cloudflare, and Cloudflare sends visitors' requests back down it. A reverse proxy on the machine routes each request to the right container by hostname, and checks with a login service first for anything private.</p>
+<p>Four rules shape the whole setup:</p>
+<ul>
+  <li><strong>No inbound ports.</strong> The router has no port forwards and the home IP address never appears in DNS.</li>
+  <li><strong>Deny by default.</strong> A container is invisible until it opts in, and a hostname with no access rule is blocked.</li>
+  <li><strong>Two factors for anything private.</strong> Admin tools need a password and a one-time code or a passkey.</li>
+  <li><strong>Public apps are isolated.</strong> Things meant for strangers, like this site, run on a separate network from private tools.</li>
+</ul>
+
+<figure class="diagram"><pre class="mermaid">
+flowchart TD
+    B["Visitor's browser"] -->|"HTTPS"| CF["Cloudflare edge: DNS, TLS, DDoS and firewall rules"]
+    T["Tunnel client on the home machine"] -->|"opens outbound tunnel"| CF
+    CF -->|"request travels down the tunnel"| T
+    T -->|"loopback only"| RP["Reverse proxy"]
+    RP -->|"public network"| PUB["Public apps: this portfolio"]
+    RP -->|"asks first"| AU["Login service"]
+    RP -->|"private network, after login"| PRIV["Private apps: monitoring, admin tools"]
+    GH["GitHub Actions"] -->|"push image"| REG["Container registry"]
+    REG -->|"pulled on deploy"| PUB
+</pre><figcaption>The whole system: visitors only ever talk to Cloudflare; the home machine dials out, routes by hostname and checks a login for private apps; images come from a registry built by GitHub Actions.</figcaption></figure>
+
+<h2>Networking</h2>
+<h3>DNS points at Cloudflare, not at home</h3>
+<p>The domain's nameservers are at Cloudflare. A single wildcard record sends every subdomain to the tunnel, so a DNS lookup for any hostname on the domain returns Cloudflare's addresses. Adding a new app never needs a DNS change: the wildcard already covers it.</p>
+
+<h3>The tunnel is opened from inside</h3>
+<p>A small tunnel client runs as a system service on the home machine. It makes outbound connections to Cloudflare and keeps them open; Cloudflare then sends requests for the domain back down those existing connections. Because the home side starts every connection, the router never has to accept one, and scanning the home IP finds nothing listening for this setup.</p>
+
+<h3>Cloudflare does the outer work</h3>
+<p>Cloudflare terminates TLS with its own certificate, absorbs network-level floods, and applies firewall, bot and rate-limit rules before a request costs the home machine anything. Requests that pass are forwarded down the tunnel with headers recording the original scheme and client.</p>
+
+<h3>One reverse proxy, reachable only locally</h3>
+<p>The tunnel client hands every request to a reverse proxy (Traefik) listening on the machine's loopback interface only, so nothing on the home Wi-Fi can reach it either. The proxy reads each request's hostname and matches it to exactly one route. Routes are not written in a config file: they come from labels on the containers themselves, and the proxy ignores any container that does not explicitly opt in. A hostname with no matching route gets a 404.</p>
+
+<figure class="diagram"><pre class="mermaid">
+sequenceDiagram
+    participant B as Browser
+    participant D as DNS (Cloudflare)
+    participant E as Cloudflare edge
+    participant T as Tunnel client
+    participant P as Reverse proxy
+    participant A as App container
+    B->>D: look up app hostname
+    D-->>B: Cloudflare addresses (wildcard record)
+    B->>E: HTTPS request
+    E->>E: TLS, DDoS, firewall and rate-limit rules
+    E->>T: forward over the outbound tunnel
+    T->>P: plain HTTP on loopback
+    P->>P: match hostname to one route
+    P->>A: forward on the container network
+    A-->>B: response back along the same path
+</pre><figcaption>One request, hop by hop: the lookup lands on Cloudflare, the edge filters, the tunnel carries it home, and the proxy picks the container by hostname.</figcaption></figure>
+
+<h3>Container networks are the zones</h3>
+<p>Apps publish no ports on the host at all; the proxy reaches them over Docker networks. There are two:</p>
+<ul>
+  <li><strong>Private network.</strong> Admin and monitoring tools, plus the login service. Containers here are treated as a trusted zone, so only apps meant to be published join it.</li>
+  <li><strong>Public network.</strong> Apps anyone may open, such as this portfolio. A compromised public app cannot reach the private tools because it shares no network with them.</li>
+</ul>
+<p>Databases that an app needs sit on a third, per-app network shared only with that app, never on the proxy's networks. Containers run the ordinary way for local development stay on the default bridge and are untouched by any of this.</p>
+
+<figure class="diagram"><pre class="mermaid">
+flowchart TD
+    RP["Reverse proxy, loopback only"] -->|"public routes"| PN["Public network"]
+    RP -->|"private routes"| PV["Private network"]
+    PN -->|"hosts"| PF["Portfolio"]
+    PV -->|"hosts"| LS["Login service"]
+    PV -->|"hosts"| AD["Admin and monitoring apps"]
+    AD -->|"own private network"| DB["App database"]
+    PF -.->|"no route between zones"| PV
+</pre><figcaption>Network zones: public and private apps share no network, and databases sit on their own network with the one app that uses them.</figcaption></figure>
+
+<h2>Authentication</h2>
+<h3>Forward auth in front of every private app</h3>
+<p>Private apps do not handle logins themselves. Their routes carry a middleware that makes the proxy ask a login service (Authelia) about each request before forwarding it. The login service answers in one of two ways: allow, with the user's identity in headers the app can read, or redirect the browser to the login portal. Public routes have no middleware, so the login service never sees them.</p>
+
+<h3>Policy</h3>
+<ul>
+  <li><strong>Default deny.</strong> Any hostname without an explicit access rule is refused, so a new app cannot be exposed by accident.</li>
+  <li><strong>Two factors on every private subdomain.</strong> A password checked against a slow, salted hash, then a time-based one-time code or a WebAuthn passkey. Passkeys are phishing-resistant; one-time codes are the fallback.</li>
+  <li><strong>Brute-force regulation.</strong> Repeated failures temporarily ban the user.</li>
+  <li><strong>Single sign-on.</strong> After one login, a secure, HTTPS-only session cookie scoped to the parent domain lets every private subdomain through until the session expires or the user logs out.</li>
+  <li><strong>Secrets stay on the machine.</strong> Session, storage and token-signing keys are random values kept outside the repository; two-factor secrets are encrypted at rest.</li>
+</ul>
+
+<figure class="diagram"><pre class="mermaid">
+sequenceDiagram
+    participant B as Browser
+    participant P as Reverse proxy
+    participant L as Login service
+    participant A as Private app
+    B->>P: GET private app
+    P->>L: is this request allowed?
+    L-->>P: no session: redirect to login portal
+    P-->>B: redirect
+    B->>L: password, then one-time code or passkey
+    L-->>B: session cookie for the parent domain, redirect back
+    B->>P: GET private app (with cookie)
+    P->>L: is this request allowed?
+    L-->>P: yes, plus user identity headers
+    P->>A: forward request
+    A-->>B: app response
+</pre><figcaption>The login handshake: the first visit is redirected to a two-factor login, and every later request is checked against the session cookie before the app sees it.</figcaption></figure>
+
+<h2>Deployments</h2>
+<h3>From a push to a running container</h3>
+<p>The site's repository is the source of truth. A push to the main branch runs two GitHub Actions workflows, each of which first validates the blog content and its manifest:</p>
+<ul>
+  <li><strong>Image build.</strong> Builds a container image for both x86 and ARM, and pushes it to GitHub's container registry tagged <code>latest</code> and with the commit's short SHA.</li>
+  <li><strong>GitHub Pages.</strong> Publishes the same static files to GitHub Pages, which serves as a second, always-on copy of the site.</li>
+</ul>
+<p>On the home machine, a deploy script pulls the new image, removes the old container and starts a new one with its routing labels. Recreating is deliberate: routing and access are defined by labels, and labels cannot change on a running container. The proxy starts sending traffic once the container's health check passes, about two seconds after start. Rolling back means running the same script with the previous commit's SHA tag instead of <code>latest</code>.</p>
+
+<figure class="diagram"><pre class="mermaid">
+flowchart LR
+    DEV["Commit to main"] -->|"triggers"| CI["GitHub Actions: validate content"]
+    CI -->|"build multi-arch image"| REG["Container registry: latest and commit tag"]
+    CI -->|"publish static files"| GP["GitHub Pages mirror"]
+    REG -->|"deploy script pulls"| HOST["Home machine"]
+    HOST -->|"recreate with labels"| C["Portfolio container"]
+    C -->|"health check passes"| RP["Reverse proxy starts routing"]
+    REG -->|"rollback: run commit tag"| HOST
+</pre><figcaption>The deployment pipeline: one push validates content, builds the image and updates GitHub Pages; the home machine pulls and recreates the container, and the proxy routes to it once healthy.</figcaption></figure>
+
+<h3>How the container is hardened</h3>
+<ul>
+  <li><strong>Unprivileged web server.</strong> The image serves static files with an nginx build that runs as a non-root user on a high port.</li>
+  <li><strong>Read-only filesystem.</strong> Only a temporary directory is writable.</li>
+  <li><strong>No Linux capabilities and no privilege escalation.</strong> All capabilities are dropped and new privileges are blocked.</li>
+  <li><strong>Strict response headers.</strong> A content security policy that allows scripts only from the site itself, plus no framing, no MIME sniffing and a restrictive referrer policy.</li>
+  <li><strong>Health endpoint.</strong> A plain health check that the container runtime and the proxy both use.</li>
+</ul>
+
+<h3>Adding a new service</h3>
+<p>A new app needs no DNS, tunnel or Cloudflare change. It is started on the right network with a handful of labels: opt in to the proxy, the hostname it answers on, the entrypoint, and the port it listens on inside the container. One more label decides who can open it.</p>
+
+<figure class="diagram"><pre class="mermaid">
+flowchart TD
+    N["New container"] -->|"should strangers see it?"| Q{"Public?"}
+    Q -->|"yes: a blog or status page"| PUB["Public network, no auth label"]
+    Q -->|"no: anything with admin, shell or files"| PRV["Private network, login middleware label"]
+    PUB -->|"live at its hostname"| L1["Anyone can open it"]
+    PRV -->|"live at its hostname"| L2["Password plus second factor first"]
+</pre><figcaption>Choosing the access mode for a new service: only things meant for strangers go public; everything else gets the login middleware.</figcaption></figure>
+
+<h2>Security model</h2>
+<p>An attacker has to get through several independent layers, and the last one for private apps needs something only the owner holds.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Attack</th><th>What stops it</th><th>What is still exposed</th></tr></thead>
+  <tbody>
+    <tr><td>Scanning the home IP</td><td>Not in DNS; no port forwards; the tunnel is outbound only</td><td>Nothing listening for this setup</td></tr>
+    <tr><td>Network floods</td><td>Absorbed at Cloudflare's edge</td><td>None for the home machine</td></tr>
+    <tr><td>HTTP floods and bots</td><td>Cloudflare's automatic rules, bot and rate-limit rules</td><td>Legitimate-looking requests still reach the machine</td></tr>
+    <tr><td>Guessing hostnames</td><td>No route means a 404; containers are invisible until they opt in</td><td>Nothing</td></tr>
+    <tr><td>Opening a private app without logging in</td><td>Forward auth on every private route; default-deny policy</td><td>Only apps deliberately made public</td></tr>
+    <tr><td>Stolen password</td><td>Second factor required; repeated failures are banned</td><td>A phished one-time code within its short window (passkeys resist this)</td></tr>
+    <tr><td>Devices on the home Wi-Fi</td><td>Proxy listens on loopback only; apps publish no host ports</td><td>Unrelated software on the machine</td></tr>
+    <tr><td>Forged forwarding headers</td><td>The proxy trusts them only from the local tunnel client</td><td>Nothing from outside</td></tr>
+    <tr><td>A compromised public app</td><td>Separate network from private apps; hardened, read-only container</td><td>Whatever that one app can reach</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Limits and trade-offs</h2>
+<ul>
+  <li><strong>One machine.</strong> If it sleeps, restarts or loses its connection, the self-hosted copy is down; the GitHub Pages copy of this site stays up independently.</li>
+  <li><strong>Cloudflare sees decrypted traffic.</strong> TLS ends at its edge. That is acceptable for these apps; anything that must stay private end to end would need a different path, such as a VPN to a host I control.</li>
+  <li><strong>Not for large media.</strong> The free plan limits upload sizes and is not meant for serving mostly video.</li>
+  <li><strong>The proxy reads the container runtime's socket.</strong> It is mounted read-only, but that access is still powerful, so the proxy and images are kept up to date.</li>
+  <li><strong>Public apps defend themselves.</strong> With no login in front, their own code and image updates are the only protection, which is why only static, low-risk sites go public.</li>
+</ul>
+
+    </article>
+    <aside class="toc" id="toc" aria-label="On this page"></aside>
+  </div>
+</main>
+
+<script src="../assets/homelab.js?v=1"></script>
+</body>
+</html>

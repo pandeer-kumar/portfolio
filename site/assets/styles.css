@@ -41,6 +41,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav ul a{text-decoration:none;color:var(--ink-2)}
 .nav ul a:hover{color:var(--ink)}
 @media (max-width:620px){.nav ul li.opt{display:none}}
+.nav ul a,.nav .brand{white-space:nowrap}
+@media (max-width:420px){.nav ul{gap:14px}}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;padding-block:clamp(56px,10vw,120px) clamp(48px,7vw,88px)}
