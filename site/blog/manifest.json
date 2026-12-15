@@ -1,6 +1,34 @@
 {
   "posts": [
     {
+      "dir": "2026-12-15-multi-agent-fan-out-conflicts",
+      "slug": "multi-agent-fan-out-conflicts",
+      "title": "Multi-agent fan-out: why sub-agents duplicate work and overwrite each other",
+      "hook": "Eight sub-agents reading at random cover 36 of 40 sources and waste 44 reads; two that edit the same file lose an update in 36% of runs. The fixes are old ones from distributed systems.",
+      "domain": "Agents and harnesses",
+      "format": "deep-dive",
+      "tags": [
+        "multi-agent",
+        "orchestration",
+        "concurrency",
+        "sub-agents",
+        "coordination"
+      ],
+      "readTime": "18 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4092,
+      "sections": [
+        "Part 1: What fan-out buys, and what it costs",
+        "Part 2: Duplicated work",
+        "Part 3: Conflicting writes",
+        "Part 4: Combining results and catching errors",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-exactly-once-tool-calls",
       "slug": "exactly-once-tool-calls",
       "title": "Exactly-once tool calls in agent loops",
