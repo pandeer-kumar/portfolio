@@ -4,7 +4,6 @@ Requested topics for the weekly digest, one per line as `- <topic>`. The next ru
 Each item suggests a domain and format; the run may change the format if the research points elsewhere.
 Items are ordered so that consecutive weeks rotate across domains.
 
-- Building an eval suite for an agent: task design, graders, variance across runs, and how many samples you need (domain: Evaluation and benchmarks; format: build)
 - Knowledge distillation for LLMs: logit vs sequence-level distillation, and what the student actually inherits (domain: Training and post-training; format: deep-dive)
 - When test-time compute beats a bigger model: the compute-optimal inference results and their caveats (domain: Reasoning and test-time compute; format: paper)
 - LLM observability: what to trace in an agent run, sampling strategies, and cost attribution per request (domain: AI infrastructure; format: deep-dive)

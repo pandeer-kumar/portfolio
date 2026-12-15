@@ -844,6 +844,37 @@
       ]
     },
     {
+      "dir": "2026-12-15-building-an-agent-eval-suite",
+      "slug": "building-an-agent-eval-suite",
+      "title": "Building an eval suite for an agent: task design, graders, variance across runs, and how many samples you need",
+      "hook": "An agent that succeeds 71% of the time on average may complete the same task eight times in a row only 13% of the time, and a 5-point improvement can vanish inside the noise of a 60-task suite. Building an agent eval means designing tasks you can grade, running them more than once, and doing the statistics.",
+      "domain": "Evaluation and benchmarks",
+      "format": "build",
+      "tags": [
+        "evals",
+        "agents",
+        "statistics",
+        "benchmarks",
+        "testing"
+      ],
+      "readTime": "19 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4090,
+      "sections": [
+        "Part 1: Designing tasks",
+        "Part 2: Choosing graders",
+        "Part 3: The harness",
+        "Part 4: Variance across runs",
+        "Part 5: Comparing two versions",
+        "Part 6: How many samples you need",
+        "Part 7: Keeping the suite useful",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-benchmark-contamination",
       "slug": "benchmark-contamination",
       "title": "Benchmark contamination: how test sets leak into training data, how leaks are detected, and how much they inflate scores",
