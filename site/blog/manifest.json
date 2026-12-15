@@ -145,6 +145,35 @@
       ]
     },
     {
+      "dir": "2026-12-15-sandboxing-code-running-agents",
+      "slug": "sandboxing-code-running-agents",
+      "title": "Sandboxing agents that run code: containers vs gVisor vs microVMs, and which escape paths each one blocks",
+      "hook": "A container shares the host's kernel, so one kernel bug can be an escape; gVisor puts a second kernel in user space; a Firecracker microVM gives each sandbox its own kernel behind 50,000 lines of Rust. None of them stops an agent from leaking what it was allowed to reach.",
+      "domain": "Security and guardrails",
+      "format": "landscape",
+      "tags": [
+        "sandboxing",
+        "agents",
+        "containers",
+        "gvisor",
+        "firecracker"
+      ],
+      "readTime": "18 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4013,
+      "sections": [
+        "Part 1: What a sandbox for agents must stop",
+        "Part 2: Containers and OS-level sandboxes",
+        "Part 3: gVisor, a kernel in user space",
+        "Part 4: MicroVMs and Firecracker",
+        "Part 5: Which escape paths each one blocks, and what none of them do",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-rope-context-extension",
       "slug": "rope-context-extension",
       "title": "Rotary position embeddings, and how PI, NTK scaling and YaRN stretch them",

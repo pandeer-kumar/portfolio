@@ -19,3 +19,4 @@ One line per published series: `- <date> | <domain> | <format> | <title> | <slug
 - 2026-12-15 | Production case studies | case-study | How a production coding agent is built: the loop, the tools, the context and the evaluation, from published engineering material | production-coding-agent-case-study
 - 2026-12-15 | Retrieval and knowledge | build | Hybrid search: BM25 plus dense retrieval, and how reciprocal rank fusion and score normalization merge them | hybrid-search-bm25-dense-fusion
 - 2026-12-15 | Inference and serving | deep-dive | PagedAttention and KV cache memory: fragmentation, block tables, prefix sharing and eviction | pagedattention-kv-cache
+- 2026-12-15 | Security and guardrails | landscape | Sandboxing agents that run code: containers vs gVisor vs microVMs, and which escape paths each one blocks | sandboxing-code-running-agents
