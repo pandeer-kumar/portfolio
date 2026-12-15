@@ -288,6 +288,35 @@
       ]
     },
     {
+      "dir": "2026-12-15-moe-routing-load-balancing",
+      "slug": "moe-routing-load-balancing",
+      "title": "Mixture-of-experts routing: top-k gating, load-balancing losses, expert capacity and dropped tokens",
+      "hook": "With a perfectly balanced router and capacity factor 1.0, a Switch-style layer still drops 1.7% of tokens; a mild skew raises that to 13.7%. How MoE routers pick experts, why they collapse, and the losses, biases and buffers that keep them in line.",
+      "domain": "Model architecture",
+      "format": "deep-dive",
+      "tags": [
+        "mixture-of-experts",
+        "routing",
+        "load-balancing",
+        "sparse-models",
+        "training-stability"
+      ],
+      "readTime": "22 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 5140,
+      "sections": [
+        "Part 1: How a router picks experts",
+        "Part 2: Why routing collapses, and how to stop it",
+        "Part 3: Expert capacity and dropped tokens",
+        "Part 4: Router stability and the z-loss",
+        "Part 5: What routing costs in a cluster, and what experts learn",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-llm-as-judge-biases",
       "slug": "llm-as-judge-biases",
       "title": "LLM-as-judge biases: position, length and self-preference, and how to correct for them",
