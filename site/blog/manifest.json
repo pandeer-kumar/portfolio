@@ -588,6 +588,36 @@
       ]
     },
     {
+      "dir": "2026-12-15-llm-observability",
+      "slug": "llm-observability",
+      "title": "LLM observability: what to trace in an agent run, sampling strategies, and cost attribution per request",
+      "hook": "An agent run is a tree of model calls and tool calls whose cost is driven less by what the user asked than by what the tools returned. Tracing it well means recording the right spans and attributes, sampling so that the failures and expensive runs are always kept, and attributing spend to the tenant, feature and tool that caused it.",
+      "domain": "AI infrastructure",
+      "format": "deep-dive",
+      "tags": [
+        "observability",
+        "tracing",
+        "opentelemetry",
+        "agents",
+        "cost"
+      ],
+      "readTime": "17 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4062,
+      "sections": [
+        "Part 1: What to trace",
+        "Part 2: Context propagation and what agents add",
+        "Part 3: Sampling",
+        "Part 4: Cost attribution",
+        "Part 5: Using the data",
+        "Part 6: Building it",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-llm-as-judge-biases",
       "slug": "llm-as-judge-biases",
       "title": "LLM-as-judge biases: position, length and self-preference, and how to correct for them",
