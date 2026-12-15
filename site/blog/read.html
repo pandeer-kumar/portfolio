@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="../assets/blog.css">
+<link rel="stylesheet" href="../assets/blog.css?v=2">
 </head>
 <body>
 <header class="nav">
@@ -21,12 +21,17 @@
   </div>
 </header>
 
-<main class="blog wrap reader">
-  <aside class="toc" id="toc" aria-label="Chapters"></aside>
-  <article class="prose" id="article"><p class="muted">Loading…</p></article>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<main class="post wrap">
+  <header class="post-hero" id="head"></header>
+  <div class="post-grid">
+    <article class="md" id="article"><p class="muted">Loading…</p></article>
+    <aside class="toc" id="toc" aria-label="On this page"></aside>
+  </div>
+  <nav class="more" id="more" aria-label="More writing"></nav>
 </main>
 
 <script src="../assets/vendor/marked.umd.js"></script>
-<script src="../assets/blog.js"></script>
+<script src="../assets/blog.js?v=2"></script>
 </body>
 </html>

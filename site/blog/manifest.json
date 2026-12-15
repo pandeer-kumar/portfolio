@@ -1,5 +1,5 @@
 {
-  "series": [
+  "posts": [
     {
       "dir": "2026-12-15-exactly-once-tool-calls",
       "slug": "exactly-once-tool-calls",
@@ -14,35 +14,18 @@
         "langgraph",
         "mcp"
       ],
-      "chapters": 4,
       "readTime": "55 min",
       "date": "2026-12-15",
       "aiGenerated": true,
-      "chapterList": [
-        {
-          "file": "01-why-tool-calls-run-twice",
-          "title": "Why an agent's tool call runs twice",
-          "readTime": "15 min",
-          "words": 3360
-        },
-        {
-          "file": "02-idempotency-keys-mechanically",
-          "title": "Idempotency keys, mechanically",
-          "readTime": "13 min",
-          "words": 3090
-        },
-        {
-          "file": "03-deriving-keys-in-durable-runtimes",
-          "title": "Where the key comes from: Temporal and LangGraph",
-          "readTime": "13 min",
-          "words": 2941
-        },
-        {
-          "file": "04-when-keys-are-not-enough",
-          "title": "When keys are not enough: unknown outcomes, keyless APIs and MCP",
-          "readTime": "14 min",
-          "words": 3103
-        }
+      "words": 12308,
+      "sections": [
+        "Part 1: Why an agent's tool call runs twice",
+        "Part 2: Idempotency keys, mechanically",
+        "Part 3: Where the key comes from: Temporal and LangGraph",
+        "Part 4: When keys are not enough: unknown outcomes, keyless APIs and MCP",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
       ]
     },
     {
@@ -59,29 +42,17 @@
         "prompt-caching",
         "harness-design"
       ],
-      "chapters": 3,
       "readTime": "38 min",
       "date": "2026-12-15",
       "aiGenerated": true,
-      "chapterList": [
-        {
-          "file": "01-why-the-window-fills",
-          "title": "Why the window fills, and what a compaction has to keep",
-          "readTime": "11 min",
-          "words": 2577
-        },
-        {
-          "file": "02-masking-clearing-summarizing",
-          "title": "Masking, clearing and summarizing, mechanically",
-          "readTime": "13 min",
-          "words": 2953
-        },
-        {
-          "file": "03-what-each-strategy-loses",
-          "title": "What each strategy loses, and what the evidence says",
-          "readTime": "14 min",
-          "words": 3136
-        }
+      "words": 8767,
+      "sections": [
+        "Part 1: Why the window fills, and what a compaction has to keep",
+        "Part 2: Masking, clearing and summarizing, mechanically",
+        "Part 3: What each strategy loses, and what the evidence says",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
       ]
     },
     {
@@ -97,29 +68,17 @@
         "embeddings",
         "retrieval"
       ],
-      "chapters": 3,
       "readTime": "35 min",
       "date": "2026-12-15",
       "aiGenerated": true,
-      "chapterList": [
-        {
-          "file": "01-what-chunking-decides",
-          "title": "What chunking decides, and how to measure it",
-          "readTime": "11 min",
-          "words": 2528
-        },
-        {
-          "file": "02-recursive-and-semantic-chunkers",
-          "title": "Recursive and semantic chunkers, mechanically",
-          "readTime": "12 min",
-          "words": 2424
-        },
-        {
-          "file": "03-putting-context-back",
-          "title": "Putting context back: late chunking and contextual retrieval",
-          "readTime": "12 min",
-          "words": 2531
-        }
+      "words": 7516,
+      "sections": [
+        "Part 1: What chunking decides, and how to measure it",
+        "Part 2: Recursive and semantic chunkers, mechanically",
+        "Part 3: Putting context back: late chunking and contextual retrieval",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
       ]
     }
   ]

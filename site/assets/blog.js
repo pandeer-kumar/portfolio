@@ -1,62 +1,183 @@
-// Blog pages: /blog/ lists series from manifest.json; /blog/read.html?s=<series dir>&c=<file>
-// renders one markdown file (the series overview when c is absent) and its Mermaid diagrams.
+// Blog pages: /blog/ lists posts from manifest.json; /blog/read.html?s=<post dir> renders one
+// post (a single markdown page) with a table of contents, reading progress and Mermaid diagrams.
 (() => {
   'use strict';
   // Site root, derived from this script's URL (<root>/assets/blog.js), so the pages work
-  // at the domain root (the container) and under a subpath (GitHub Pages: /portfolio/).
+  // at the domain root (the container) and under a subpath (GitHub Pages: /portfolio/site/).
   const ROOT = new URL('..', document.currentScript.src).pathname;
   const MANIFEST = `${ROOT}blog/manifest.json`;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-  const href = (s, c) => `${ROOT}blog/read.html?s=${encodeURIComponent(s)}${c ? `&c=${encodeURIComponent(c)}` : ''}`;
+  const href = (dir) => `${ROOT}blog/read.html?s=${encodeURIComponent(dir)}`;
   const fmtDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
+  const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const tags = (p) => `<div class="tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>`;
+  const meta = (p) => `<span class="mono">${esc(p.domain)}</span><span class="dot"></span><span>${esc(p.format)}</span><span class="dot"></span><span>${esc(p.readTime)} read</span>`;
 
   async function manifest() {
     const r = await fetch(MANIFEST, {cache: 'no-cache'});
     if (!r.ok) throw new Error(`manifest: HTTP ${r.status}`);
-    return r.json();
+    return (await r.json()).posts;
   }
 
-  function tile(s) {
-    return `<a class="tile" href="${href(s.dir)}">
-      <span class="mono">${esc(s.domain)} · ${esc(s.format)} · ${esc(s.chapters)} chapters · ${esc(s.readTime)}</span>
-      <h2>${esc(s.title)}</h2>
-      <p>${esc(s.hook)}</p>
-      <div class="tags">${s.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-      <span class="meta">${fmtDate(s.date)}${s.aiGenerated ? ' · AI-generated' : ''}</span>
+  // ---------- List page ----------
+  function featured(p) {
+    return `<a class="feature" href="${href(p.dir)}">
+      <div class="meta">${meta(p)}</div>
+      <h2>${esc(p.title)}</h2>
+      <p>${esc(p.hook)}</p>
+      <div class="foot">${tags(p)}<time datetime="${p.date}">${fmtDate(p.date)}</time></div>
     </a>`;
+  }
+  function row(p) {
+    return `<li><a class="row" href="${href(p.dir)}">
+      <time datetime="${p.date}">${fmtDate(p.date)}</time>
+      <div class="body"><h3>${esc(p.title)}</h3><p>${esc(p.hook)}</p><div class="meta">${meta(p)}</div></div>
+      <span class="go" aria-hidden="true">→</span>
+    </a></li>`;
   }
 
   async function listPage() {
-    const el = $('tiles');
-    try {
-      const {series} = await manifest();
-      el.innerHTML = series.length ? series.map(tile).join('') : '<p class="muted">Nothing published yet.</p>';
-    } catch (e) {
+    const el = $('posts');
+    let posts;
+    try { posts = await manifest(); } catch (e) {
       el.innerHTML = `<p class="muted">Could not load the list (${esc(e.message)}).</p>`;
+      return;
     }
+    if (!posts.length) { el.innerHTML = '<p class="muted">Nothing published yet.</p>'; return; }
+    const domains = [...new Set(posts.map((p) => p.domain))].sort();
+    const filters = $('filters');
+    filters.innerHTML = ['All', ...domains].map((d, i) =>
+      `<button type="button" data-d="${esc(d)}" aria-pressed="${i === 0}">${esc(d)}</button>`).join('');
+    const draw = (d) => {
+      const list = d === 'All' ? posts : posts.filter((p) => p.domain === d);
+      const [first, ...rest] = list;
+      el.innerHTML = featured(first) + (rest.length ? `<ol class="rows">${rest.map(row).join('')}</ol>` : '');
+    };
+    filters.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      filters.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      draw(b.dataset.d);
+    });
+    $('count').textContent = `${posts.length} ${posts.length === 1 ? 'article' : 'articles'}`;
+    draw('All');
   }
 
-  // Markdown links between files of a series (01-foo.md, index.md) become reader URLs.
-  function rewriteLinks(root, dir) {
+  // ---------- Article page ----------
+  function externalLinks(root) {
     root.querySelectorAll('a[href]').forEach((a) => {
-      const h = a.getAttribute('href');
-      const m = /^(?:\.\/)?([a-z0-9-]+)\.md(#.*)?$/.exec(h);
-      if (m) a.setAttribute('href', href(dir, m[1] === 'index' ? '' : m[1]) + (m[2] || ''));
-      else if (/^https?:/.test(h)) { a.target = '_blank'; a.rel = 'noopener'; }
+      if (/^https?:/.test(a.getAttribute('href'))) { a.target = '_blank'; a.rel = 'noopener'; }
     });
   }
 
-  async function renderMermaid(root) {
-    const blocks = [...root.querySelectorAll('pre > code.language-mermaid')];
-    if (!blocks.length) return;
-    const nodes = blocks.map((code) => {
+  // Headings get stable ids and a hover anchor; returns the h2/h3 list for the contents.
+  function anchorHeadings(root) {
+    const seen = new Map();
+    return [...root.querySelectorAll('h2, h3')].map((h) => {
+      let id = slug(h.textContent) || 'section';
+      const n = seen.get(id) || 0;
+      seen.set(id, n + 1);
+      if (n) id += `-${n + 1}`;
+      h.id = id;
+      h.dataset.label = h.textContent.trim();
+      h.insertAdjacentHTML('beforeend', ` <a class="anchor" href="#${id}" aria-label="Link to this section">#</a>`);
+      return h;
+    });
+  }
+
+  // Diagrams and their italic caption line become one figure; "What to remember" quotes become
+  // callouts; tables scroll on their own; code blocks get a language label and a copy button.
+  function shape(root) {
+    root.querySelectorAll('pre > code.language-mermaid').forEach((code) => {
+      const fig = document.createElement('figure');
+      fig.className = 'diagram';
       const pre = document.createElement('pre');
       pre.className = 'mermaid';
       pre.textContent = code.textContent;
-      code.parentElement.replaceWith(pre);
-      return pre;
+      fig.appendChild(pre);
+      const host = code.parentElement;
+      const cap = host.nextElementSibling;
+      host.replaceWith(fig);
+      if (cap && cap.tagName === 'P' && cap.children.length === 1 && cap.firstElementChild.tagName === 'EM'
+          && cap.textContent.trim() === cap.firstElementChild.textContent.trim()) {
+        const fc = document.createElement('figcaption');
+        fc.innerHTML = cap.firstElementChild.innerHTML;
+        fig.appendChild(fc);
+        cap.remove();
+      }
     });
+    root.querySelectorAll('blockquote').forEach((q) => {
+      if (/^what to remember/i.test(q.textContent.trim())) q.classList.add('remember');
+    });
+    root.querySelectorAll('table').forEach((t) => {
+      const w = document.createElement('div');
+      w.className = 'table-wrap';
+      t.replaceWith(w);
+      w.appendChild(t);
+    });
+    root.querySelectorAll('pre > code').forEach((code) => {
+      const pre = code.parentElement;
+      const lang = (/language-(\w+)/.exec(code.className) || [])[1] || 'text';
+      const box = document.createElement('div');
+      box.className = 'code';
+      box.innerHTML = `<div class="code-bar"><span>${esc(lang)}</span><button type="button">Copy</button></div>`;
+      box.querySelector('button').addEventListener('click', async (e) => {
+        try { await navigator.clipboard.writeText(code.textContent); e.target.textContent = 'Copied'; }
+        catch { e.target.textContent = 'Select and copy'; }
+        setTimeout(() => { e.target.textContent = 'Copy'; }, 1600);
+      });
+      pre.replaceWith(box);
+      box.appendChild(pre);
+    });
+  }
+
+  function buildToc(heads) {
+    const items = [];
+    let cur = null;
+    for (const h of heads) {
+      const link = `<a href="#${h.id}" data-id="${h.id}">${esc(h.dataset.label)}</a>`;
+      if (h.tagName === 'H2') { cur = {link, kids: []}; items.push(cur); }
+      else if (cur) cur.kids.push(`<li>${link}</li>`);
+    }
+    const toc = $('toc');
+    toc.innerHTML = `<details open><summary>On this page</summary><ol>${items.map((i) =>
+      `<li>${i.link}${i.kids.length ? `<ol>${i.kids.join('')}</ol>` : ''}</li>`).join('')}</ol></details>`;
+    const narrow = matchMedia('(max-width: 1080px)');
+    const fit = () => { toc.querySelector('details').open = !narrow.matches; };
+    fit();
+    narrow.addEventListener('change', fit);
+    toc.addEventListener('click', (e) => { if (e.target.closest('a') && narrow.matches) toc.querySelector('details').open = false; });
+
+    // Highlight the section being read and open its sub-list; drive the progress bar.
+    const links = new Map([...toc.querySelectorAll('a')].map((a) => [a.dataset.id, a]));
+    let active = null;
+    const setActive = (id) => {
+      const a = links.get(id);
+      if (!a || a === active) return;
+      active?.removeAttribute('aria-current');
+      toc.querySelectorAll('li.open').forEach((li) => li.classList.remove('open'));
+      a.setAttribute('aria-current', 'true');
+      a.parentElement.classList.add('open');
+      a.parentElement.parentElement.closest('li')?.classList.add('open');
+      active = a;
+    };
+    const onScroll = () => {
+      let id = heads[0]?.id;
+      for (const h of heads) { if (h.getBoundingClientRect().top < 120) id = h.id; else break; }
+      setActive(id);
+      const art = $('article').getBoundingClientRect();
+      const done = Math.min(1, Math.max(0, -art.top / Math.max(1, art.height - innerHeight)));
+      $('progress').style.transform = `scaleX(${done})`;
+    };
+    addEventListener('scroll', onScroll, {passive: true});
+    onScroll();
+  }
+
+  async function renderMermaid(root) {
+    const nodes = [...root.querySelectorAll('pre.mermaid')];
+    window.__mermaidErrors = [];
+    if (!nodes.length) { window.__mermaidDone = true; return; }
     await new Promise((ok, fail) => {
       const s = document.createElement('script');
       s.src = `${ROOT}assets/vendor/mermaid.min.js`;
@@ -66,7 +187,6 @@
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
     window.mermaid.initialize({startOnLoad: false, securityLevel: 'strict', theme: dark ? 'dark' : 'neutral',
       fontFamily: 'Geist, Helvetica Neue, Arial, sans-serif', flowchart: {htmlLabels: false}});
-    window.__mermaidErrors = [];
     for (const n of nodes) {
       try { await window.mermaid.run({nodes: [n]}); }
       catch (e) { window.__mermaidErrors.push(String(e && e.message || e)); n.classList.add('mermaid-error'); }
@@ -77,42 +197,43 @@
   async function readPage() {
     const art = $('article');
     const q = new URLSearchParams(location.search);
-    const dir = q.get('s');
-    const file = q.get('c') || '';
     try {
-      const {series} = await manifest();
-      const s = series.find((x) => x.dir === dir);
-      const ch = s && (file ? s.chapterList.find((c) => c.file === file) : {file: 'index', title: s.title});
-      if (!ch) throw new Error('not found');
-      const r = await fetch(`${ROOT}blog/${s.dir}/${ch.file}.md`, {cache: 'no-cache'});
+      const posts = await manifest();
+      const p = posts.find((x) => x.dir === q.get('s'));
+      if (!p) throw new Error('not found');
+      const r = await fetch(`${ROOT}blog/${p.dir}/index.md`, {cache: 'no-cache'});
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const md = (await r.text()).replace(/^---\n[\s\S]*?\n---\n/, '');
-      const idx = s.chapterList.findIndex((c) => c.file === ch.file);
-      document.title = `${ch.title} · Writing`;
+      document.title = `${p.title} · Writing`;
+      $('head').innerHTML = `
+        <a class="crumb" href="${ROOT}blog/">← All writing</a>
+        <div class="meta">${meta(p)}</div>
+        <h1>${esc(p.title)}</h1>
+        <p class="lede">${esc(p.hook)}</p>
+        <div class="byline"><time datetime="${p.date}">${fmtDate(p.date)}</time>${tags(p)}</div>
+        ${p.aiGenerated ? '<p class="ai-note">Researched and written by an AI model. Sources are listed at the end; check them before relying on a claim.</p>' : ''}`;
+      art.innerHTML = window.marked.parse(md);
+      shape(art);
+      externalLinks(art);
+      const heads = anchorHeadings(art);
+      buildToc(heads);
 
-      const head = file
-        ? `<span class="mono">Chapter ${idx + 1} of ${s.chapterList.length} · ${esc(ch.readTime)}</span><h1>${esc(ch.title)}</h1>`
-        : `<span class="mono">${esc(s.domain)} · ${esc(s.format)} · ${esc(s.chapters)} chapters · ${esc(s.readTime)} · ${fmtDate(s.date)}</span><h1>${esc(s.title)}</h1><p class="lede">${esc(s.hook)}</p>`;
-      const note = s.aiGenerated
-        ? '<p class="ai-note">AI-generated: researched and written by an AI model. Check the sources at the end of each chapter before relying on a claim.</p>' : '';
-      const prev = idx > 0 ? s.chapterList[idx - 1] : (idx === 0 ? {file: '', title: 'Overview'} : null);
-      const next = idx < s.chapterList.length - 1 ? s.chapterList[idx + 1] : null;
-      const pager = `<nav class="pager" aria-label="Chapter navigation">
-        ${prev ? `<a href="${href(s.dir, prev.file)}"><span class="mono">Previous</span>${esc(prev.title)}</a>` : '<span></span>'}
-        ${next ? `<a class="next" href="${href(s.dir, next.file)}"><span class="mono">${idx < 0 ? 'Start reading' : 'Next'}</span>${esc(next.title)}</a>` : ''}
-      </nav>`;
+      const others = posts.filter((x) => x.dir !== p.dir).slice(0, 3);
+      $('more').innerHTML = others.length ? `<h2 class="mono">More writing</h2><div class="more-grid">${others.map((o) =>
+        `<a href="${href(o.dir)}"><div class="meta">${meta(o)}</div><h3>${esc(o.title)}</h3></a>`).join('')}</div>` : '';
 
-      art.innerHTML = `<header class="post-head">${head}${note}</header><div class="md">${window.marked.parse(md)}</div>${pager}`;
-      rewriteLinks(art, s.dir);
-      $('toc').innerHTML = `<a class="series" href="${href(s.dir)}">${esc(s.title)}</a><ol>${s.chapterList.map((c) =>
-        `<li><a href="${href(s.dir, c.file)}"${c.file === ch.file ? ' aria-current="page"' : ''}>${esc(c.title)}</a></li>`).join('')}</ol>`;
-      if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+      // Old chapter links (&c=02-...) land on the matching part of the single page.
+      const c = /^(\d{2})-/.exec(q.get('c') || '');
+      const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1)))
+        : c ? heads.find((h) => h.tagName === 'H2' && h.dataset.label.startsWith(`Part ${Number(c[1])}:`)) : null;
       await renderMermaid(art);
+      target?.scrollIntoView();
     } catch (e) {
       art.innerHTML = `<p class="muted">Could not load this page (${esc(e.message)}). <a href="${ROOT}blog/">Back to the list</a>.</p>`;
+      window.__mermaidDone = true;
     }
   }
 
-  if ($('tiles')) listPage();
+  if ($('posts')) listPage();
   if ($('article')) readPage();
 })();

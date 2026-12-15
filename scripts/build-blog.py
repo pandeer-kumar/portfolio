@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Validate the blog series under site/blog/ and write site/blog/manifest.json.
+"""Validate the blog posts under site/blog/ and write site/blog/manifest.json.
 
-Each series is a folder site/blog/<yyyy-mm-dd>-<slug>/ holding index.md (the tile)
-and 01-<slug>.md, 02-<slug>.md, ... (the chapters). The pages in site/blog/ read
-manifest.json to list series and to find chapters, so run this after adding or
-editing a series:
+Each post is one page: a folder site/blog/<yyyy-mm-dd>-<slug>/ holding a single
+index.md (frontmatter, then the whole article). The pages in site/blog/ read
+manifest.json to list posts, so run this after adding or editing a post:
 
     python3 scripts/build-blog.py           # validate and rewrite the manifest
     python3 scripts/build-blog.py --check   # validate; fail if the manifest is stale (CI)
@@ -22,8 +21,10 @@ ROOT = Path(__file__).resolve().parent.parent
 BLOG = ROOT / "site" / "blog"
 MANIFEST = BLOG / "manifest.json"
 
-SERIES_KEYS = ["title", "hook", "domain", "format", "tags", "chapters", "readTime", "date", "aiGenerated"]
-CHAPTER_KEYS = ["title", "series", "order", "readTime", "aiGenerated"]
+POST_KEYS = ["title", "hook", "domain", "format", "tags", "readTime", "date", "aiGenerated"]
+MIN_WORDS = 4000
+MIN_DIAGRAMS = 5
+WORDS_PER_MIN = 230
 DOMAINS = {
     "Model architecture", "Training and post-training", "Reasoning and test-time compute",
     "Inference and serving", "Agents and harnesses", "Retrieval and knowledge",
@@ -32,8 +33,7 @@ DOMAINS = {
 }
 FORMATS = {"deep-dive", "paper", "case-study", "build", "landscape", "benchmark"}
 REQUIRED_SECTIONS = ["Trade-offs and limitations", "Common misconceptions or mistakes", "Sources"]
-SERIES_DIR = re.compile(r"^(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)$")
-CHAPTER_FILE = re.compile(r"^(\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$")
+POST_DIR = re.compile(r"^(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)$")
 READ_TIME = re.compile(r"^\d+ min$")
 # Flowchart edges: -->, ---, -.->, ==>, with optional |label| right after the arrow.
 EDGE = re.compile(r"(?:--+>|-\.+->|==+>|---)(\|[^|]*\|)?")
@@ -79,11 +79,12 @@ def check_keys(pairs, expected, where, errors):
     return dict(pairs)
 
 
-def check_body(body: str, where: str, errors: list[str], chapter: bool) -> int:
+def check_body(body: str, where: str, errors: list[str]) -> tuple[int, int, list[str]]:
     lines = body.splitlines()
-    blocks, i = 0, 0
+    blocks, i, fence, headings = 0, 0, False, []
     while i < len(lines):
-        if lines[i].strip() == "```mermaid":
+        line = lines[i]
+        if line.strip() == "```mermaid":
             start, i = i, i + 1
             src = []
             while i < len(lines) and lines[i].strip() != "```":
@@ -94,18 +95,18 @@ def check_body(body: str, where: str, errors: list[str], chapter: bool) -> int:
             nxt = next((l for l in lines[i + 1:] if l.strip()), "")
             if not nxt.startswith("*"):
                 errors.append(f"{where}:{start + 1}: diagram needs an italic caption line right after it")
+        elif line.startswith("```"):
+            fence = not fence
+        elif not fence and line.startswith("## "):
+            headings.append(line[3:].strip())
+        elif not fence and line.startswith("# "):
+            errors.append(f"{where}:{i + 1}: no '# ' headings in the body; the title comes from frontmatter")
         i += 1
-    if chapter:
-        if blocks < 2:
-            errors.append(f"{where}: needs at least 2 mermaid diagrams, has {blocks}")
-        headings = [l[3:].strip() for l in lines if l.startswith("## ")]
-        if headings[-3:] != REQUIRED_SECTIONS:
-            errors.append(f"{where}: must end with sections {REQUIRED_SECTIONS}, ends with {headings[-3:]}")
-    elif blocks < 1:
-        errors.append(f"{where}: overview needs a mermaid diagram")
+    if headings[-3:] != REQUIRED_SECTIONS:
+        errors.append(f"{where}: must end with sections {REQUIRED_SECTIONS}, ends with {headings[-3:]}")
     # Words outside code blocks.
     prose = re.sub(r"```.*?```", "", body, flags=re.S)
-    return len(re.findall(r"\b\w[\w'-]*\b", prose))
+    return len(re.findall(r"\b\w[\w'-]*\b", prose)), blocks, headings
 
 
 def check_mermaid(src: list[str], where: str, errors: list[str]) -> None:
@@ -145,9 +146,9 @@ def check_mermaid(src: list[str], where: str, errors: list[str]) -> None:
 
 def build() -> tuple[dict, list[str]]:
     errors: list[str] = []
-    series = []
+    posts = []
     for d in sorted(p for p in BLOG.iterdir() if p.is_dir()):
-        m = SERIES_DIR.match(d.name)
+        m = POST_DIR.match(d.name)
         if not m:
             errors.append(f"{d.name}: folder must be named <yyyy-mm-dd>-<slug>")
             continue
@@ -156,9 +157,13 @@ def build() -> tuple[dict, list[str]]:
         if not idx.exists():
             errors.append(f"{d.name}: missing index.md")
             continue
-        pairs, body = split_frontmatter(idx.read_text(), f"{d.name}/index.md", errors)
-        meta = check_keys(pairs, SERIES_KEYS, f"{d.name}/index.md", errors)
-        check_body(body, f"{d.name}/index.md", errors, chapter=False)
+        extra = sorted(f.name for f in d.glob("*.md") if f.name != "index.md")
+        if extra:
+            errors.append(f"{d.name}: a post is one page; move {extra} into index.md")
+        where = f"{d.name}/index.md"
+        pairs, body = split_frontmatter(idx.read_text(), where, errors)
+        meta = check_keys(pairs, POST_KEYS, where, errors)
+        words, diagrams, sections = check_body(body, where, errors)
         if meta.get("domain") not in DOMAINS:
             errors.append(f"{d.name}: domain must be one of {sorted(DOMAINS)}")
         if meta.get("format") not in FORMATS:
@@ -169,50 +174,27 @@ def build() -> tuple[dict, list[str]]:
             errors.append(f"{d.name}: date {meta.get('date')} does not match folder")
         if meta.get("aiGenerated") is not True:
             errors.append(f"{d.name}: aiGenerated must be true")
-        if not READ_TIME.match(str(meta.get("readTime", ""))):
+        rt = str(meta.get("readTime", ""))
+        want = max(1, round(words / WORDS_PER_MIN))
+        if not READ_TIME.match(rt):
             errors.append(f"{d.name}: readTime must look like '42 min'")
-
-        chapters = []
-        files = sorted(f for f in d.glob("*.md") if f.name != "index.md")
-        for n, f in enumerate(files, 1):
-            fm = CHAPTER_FILE.match(f.name)
-            where = f"{d.name}/{f.name}"
-            if not fm or int(fm.group(1)) != n:
-                errors.append(f"{where}: chapter files must be 01-<slug>.md, 02-<slug>.md, ... in sequence")
-                continue
-            cpairs, cbody = split_frontmatter(f.read_text(), where, errors)
-            cmeta = check_keys(cpairs, CHAPTER_KEYS, where, errors)
-            words = check_body(cbody, where, errors, chapter=True)
-            if cmeta.get("series") != slug:
-                errors.append(f"{where}: series must be {slug!r}")
-            if cmeta.get("order") != n:
-                errors.append(f"{where}: order must be {n}")
-            if cmeta.get("aiGenerated") is not True:
-                errors.append(f"{where}: aiGenerated must be true")
-            if not READ_TIME.match(str(cmeta.get("readTime", ""))):
-                errors.append(f"{where}: readTime must look like '12 min'")
-            if words < 2000:
-                errors.append(f"{where}: {words} words of prose, target is 2,000-3,500")
-            chapters.append({"file": f.stem, "title": cmeta.get("title"),
-                             "readTime": cmeta.get("readTime"), "words": words})
-        if meta.get("chapters") != len(chapters):
-            errors.append(f"{d.name}: chapters: {meta.get('chapters')} but {len(chapters)} chapter files")
-        if not 3 <= len(chapters) <= 5:
-            errors.append(f"{d.name}: a series has 3-5 chapters")
-        series.append({"dir": d.name, "slug": slug, **{k: meta.get(k) for k in SERIES_KEYS},
-                       "chapterList": chapters})
-    series.sort(key=lambda s: s["dir"], reverse=True)
-    return {"series": series}, errors
+        elif abs(int(rt.split()[0]) - want) > 2:
+            errors.append(f"{d.name}: readTime {rt!r} but {words} words is about {want} min")
+        if words < MIN_WORDS:
+            errors.append(f"{d.name}: {words} words of prose, target is {MIN_WORDS:,}-9,000")
+        if diagrams < MIN_DIAGRAMS:
+            errors.append(f"{d.name}: needs at least {MIN_DIAGRAMS} mermaid diagrams, has {diagrams}")
+        posts.append({"dir": d.name, "slug": slug, **{k: meta.get(k) for k in POST_KEYS},
+                      "words": words, "sections": sections})
+    posts.sort(key=lambda p: p["dir"], reverse=True)
+    return {"posts": posts}, errors
 
 
 def main() -> int:
     manifest, errors = build()
     text = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
-    for s in manifest["series"]:
-        words = sum(c["words"] for c in s["chapterList"])
-        print(f"{s['dir']}: {len(s['chapterList'])} chapters, {words} words")
-        for c in s["chapterList"]:
-            print(f"  {c['file']}: {c['words']} words")
+    for p in manifest["posts"]:
+        print(f"{p['dir']}: {p['words']} words, about {round(p['words'] / WORDS_PER_MIN)} min, {len(p['sections'])} sections")
     if errors:
         print("\n".join(["", "Errors:"] + [f"  {e}" for e in errors]), file=sys.stderr)
         return 1
