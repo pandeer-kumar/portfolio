@@ -1,6 +1,35 @@
 {
   "posts": [
     {
+      "dir": "2026-12-15-vision-language-image-tokens",
+      "slug": "vision-language-image-tokens",
+      "title": "How vision-language models turn an image into tokens: patches, projectors, resamplers and dynamic resolution",
+      "hook": "A 1920×1080 screenshot can become 64 tokens, 576, or 2,691, depending on the design. That choice decides whether the model can read the small text in it and what the image costs. A walk through the pipeline from pixels to the language model.",
+      "domain": "Multimodal",
+      "format": "deep-dive",
+      "tags": [
+        "vision-language",
+        "multimodal",
+        "vit",
+        "image-tokens",
+        "clip"
+      ],
+      "readTime": "18 min",
+      "date": "2026-12-15",
+      "aiGenerated": true,
+      "words": 4123,
+      "sections": [
+        "Part 1: From pixels to patch features",
+        "Part 2: Connecting vision features to the language model",
+        "Part 3: Resolution, the hard part",
+        "Part 4: What visual tokens cost",
+        "Part 5: Position, layout and practical choices",
+        "Trade-offs and limitations",
+        "Common misconceptions or mistakes",
+        "Sources"
+      ]
+    },
+    {
       "dir": "2026-12-15-training-parallelism-limits",
       "slug": "training-parallelism-limits",
       "title": "What limits LLM training throughput: data, tensor, pipeline and expert parallelism, and what each costs in communication",
